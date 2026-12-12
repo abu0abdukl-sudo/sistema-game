@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Система — прокачка себя</title>
+<meta name="claude:search" content="Игра-трекер в стиле «Системы» из Solo Leveling: реальные ежедневные квесты, уровни, ранги от E до S и характеристики. Игрок выбирает путь (Воин, Мудрец, Делец, Аскет, Мечник, Творец), проходит квесты в обычном или хардкорном варианте, держит серию дней, открывает сундуки, бьёт еженедельного босса и тратит золото на свои награды. Есть фан-раздел Solo Leveling с трейлерами и армия теней из побеждённых боссов. Тёмный неоново-синий интерфейс окна статуса.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a14;--pn:#0b1428;--pn2:#0f1c38;--ln:#1e3d6e;--ink:#dce9ff;--mut:#8ea6cc;--acc:#38cbff;--gold:#ffc940;--red:#ff4d6d;--grn:#4dffa6;--pur:#b77bff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#10305f 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.ox{font-family:Oxanium,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#04101f;border-color:var(--acc)}button.gold{background:var(--gold);color:#1d1400;border-color:var(--gold)}
+button:disabled{opacity:.45;cursor:default}
+input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--ln);background:#071024;color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.win{background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:14px;padding:20px;box-shadow:0 0 0 1px #0a1730,0 0 40px -10px #38cbff55}
+.lbl{color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 0 18px}
+header .wrap{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:800;color:var(--acc);text-shadow:0 0 24px #38cbff88}
+header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+</style>
+<header><div class="wrap"><div><h1>СИСТЕМА</h1><p>Реальные квесты — настоящая прокачка. Выполняй задания в жизни, отмечай здесь и расти от ранга E до S.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="bSnd">Звук: вкл</button><button id="bPath">Сменить путь</button><button id="bReset">Сброс</button></div></div></header>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.who{display:flex;gap:16px;align-items:center}
+.rank{width:84px;height:84px;flex:none;border-radius:12px;display:grid;place-items:center;font:800 46px Oxanium,sans-serif;border:2px solid var(--acc);color:var(--acc);box-shadow:inset 0 0 24px #38cbff44,0 0 20px #38cbff44}
+.who h2{font-size:28px}.who .t{color:var(--gold);font-size:14px;margin-top:4px}
+.bar{height:12px;background:#071024;border:1px solid var(--ln);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1f8fff,var(--acc));box-shadow:0 0 12px var(--acc);transition:width .5s}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.nums div{background:#071024;border:1px solid var(--ln);border-radius:10px;padding:10px}
+.nums b{display:block;font:700 24px Oxanium,sans-serif}
+.st{display:grid;grid-template-columns:4.2em minmax(0,1fr) 2.6em 44px;gap:8px;align-items:center;margin:6px 0}
+.st .bar{margin:0;height:8px}.st b{font-family:Oxanium;text-align:right}
+.st button{min-height:36px;padding:0;width:44px}
+.pts{color:var(--grn);font-size:14px;margin-top:6px}
+</style>
+<main class="wrap">
+<section class="top">
+<div class="win" id="status"></div>
+<div class="win" id="daily"></div>
+</section>
+
+<style>
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--ln);border-radius:10px;margin:8px 0;background:#08122a}
+.q.done{opacity:.55;border-color:#1c5a43}.q.pen{border-color:var(--red);background:#2a0a14}
+.q .tg{font-size:12px;color:var(--mut)}.q .tg em{font-style:normal;color:var(--acc)}
+.q .v{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.q .v button{min-height:40px;padding:0 10px;font-size:13px}
+.q .v .h{border-color:var(--red);color:#ffb3c1}
+.dh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.dh h2{font-size:24px}
+@media(max-width:520px){.q{grid-template-columns:minmax(0,1fr)}.q .v{justify-content:flex-start}}
+</style>
+
+<style>
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:960px){.row3{grid-template-columns:minmax(0,1fr)}}
+.win h3{font-size:20px;margin-bottom:10px}
+.boss .hp{height:18px;border-radius:6px}.boss .hp i{background:linear-gradient(90deg,#ff2d55,#ff8a3d);box-shadow:0 0 14px #ff2d55}
+.em{border-color:var(--red);box-shadow:0 0 40px -8px #ff4d6d88}
+.timer{font:800 34px Oxanium,sans-serif;color:var(--red)}
+.chest{font-size:15px;color:var(--mut)}
+.shop li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.shop ul,.log ul{list-style:none;margin:0;padding:0}
+.f{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.f input{flex:1 1 160px}
+.log li{padding:6px 0;border-bottom:1px solid #13284a;font-size:14px;color:var(--mut)}.log li b{color:var(--acc);font-weight:600}
+.titles span{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:13px;cursor:pointer}
+.titles span.on{background:var(--gold);color:#1d1400}
+</style>
+<section class="row3">
+<div class="win" id="event"></div>
+<div class="win boss" id="boss"></div>
+<div class="win shop" id="shop"></div>
+</section>
+<style>
+.hall{margin-top:16px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+@media(max-width:860px){.hall{grid-template-columns:minmax(0,1fr)}}
+.hall h2{font-size:26px;color:var(--pur);text-shadow:0 0 20px #b77bff88;margin-bottom:4px}
+.lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.lk a{display:block;padding:12px 14px;border:1px solid #3b2a66;border-radius:10px;background:#120d26;color:var(--ink);text-decoration:none;min-height:44px}
+.lk a:hover,.lk a:focus-visible{border-color:var(--pur);box-shadow:0 0 16px #b77bff55}
+.lk a b{display:block;font-family:Oxanium;color:var(--pur)}.lk a span{font-size:13px;color:var(--mut)}
+.army li{padding:8px 0;border-bottom:1px solid #2a1f4d;display:flex;justify-content:space-between;gap:8px}
+.army ul{list-style:none;margin:0;padding:0}
+</style>
+<section class="hall">
+<div class="win" style="border-color:#3b2a66">
+<h2>Зал Охотника</h2>
+<p class="lbl">Трейлеры, бои и где смотреть Solo Leveling. Ссылки открываются на официальных сайтах и в поиске YouTube.</p>
+<div class="lk">
+<a href="https://www.youtube.com/results?search_query=Solo+Leveling+official+trailer+season+1" target="_blank" rel="noopener"><b>Трейлер 1 сезона</b><span>Официальные трейлеры на YouTube</span></a>
+<a href="https://www.youtube.com/results?search_query=Solo+Leveling+Season+2+Arise+from+the+Shadow+official+trailer" target="_blank" rel="noopener"><b>Трейлер 2 сезона</b><span>Arise from the Shadow</span></a>
+<a href="https://www.youtube.com/results?search_query=Solo+Leveling+fight+scene+Crunchyroll+clip" target="_blank" rel="noopener"><b>Лучшие бои</b><span>Официальные клипы Crunchyroll</span></a>
+<a href="https://www.youtube.com/results?search_query=Solo+Leveling+Arise+scene+Crunchyroll" target="_blank" rel="noopener"><b>Сцена «Арисе»</b><span>Пробуждение Монарха Теней</span></a>
+<a href="https://www.youtube.com/results?search_query=Solo+Leveling+opening+LEveL+Sawano" target="_blank" rel="noopener"><b>Опенинги</b><span>Музыка для тренировки</span></a>
+<a href="https://www.youtube.com/results?search_query=Solo+Leveling+ReAwakening+trailer" target="_blank" rel="noopener"><b>Фильм ReAwakening</b><span>Трейлер фильма</span></a>
+<a href="https://www.crunchyroll.com/search?q=solo%20leveling" target="_blank" rel="noopener"><b>Смотреть: Crunchyroll</b><span>Легально, оба сезона</span></a>
+<a href="https://www.netflix.com/title/81749761" target="_blank" rel="noopener"><b>Смотреть: Netflix</b><span>Если доступно в твоей стране</span></a>
+<a href="https://sololeveling-anime.net" target="_blank" rel="noopener"><b>Официальный сайт</b><span>sololeveling-anime.net</span></a>
+</div>
+<p class="lbl" style="margin-top:12px">Правило Охотника: серии смотри после закрытой ежедневки. Для этого в магазине есть награда «Серия Solo Leveling».</p>
+</div>
+<div class="win army" style="border-color:#3b2a66">
+<h2>Армия теней</h2>
+<p class="lbl">Каждый поверженный босс недели становится твоей тенью. Чем больше армия, тем больше сражений ты выиграл в реальной жизни.</p>
+<ul id="army"></ul>
+<p class="lbl" id="armyNext"></p>
+</div>
+</section>
+<section class="row3" style="margin-bottom:40px">
+<div class="win" id="custom"></div>
+<div class="win titles" id="titles"></div>
+<div class="win log" id="log"></div>
+</section>
+</main>
+
+<style>
+#modal{position:fixed;inset:0;background:#02050cdd;display:none;place-items:center;padding:16px;z-index:9;overflow:auto}
+#modal.on{display:grid}
+#modal .win{max-width:880px;width:100%}
+#modal h2{font-size:30px;color:var(--acc);margin-bottom:6px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.paths button{height:auto;padding:14px;text-align:left;display:block}
+.paths button b{display:block;font:700 20px Oxanium,sans-serif;color:var(--acc)}
+.paths button span{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:4px}
+.paths button.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-140%);background:#071024;border:1px solid var(--acc);color:var(--ink);padding:12px 18px;border-radius:10px;z-index:10;transition:transform .35s;box-shadow:0 0 30px #38cbff66;max-width:92vw;font-family:Oxanium}
+#toast.on{transform:translateX(-50%) translateY(0)}
+.big{font:800 clamp(30px,6vw,46px) Oxanium,sans-serif;text-align:center;margin:10px 0}
+.r0{color:#cfd8e6}.r1{color:var(--acc)}.r2{color:var(--pur)}.r3{color:var(--gold);text-shadow:0 0 20px var(--gold)}
+</style>
+<style>
+#slash{position:fixed;inset:0;pointer-events:none;z-index:11;display:none;overflow:hidden}
+#slash.on{display:block}
+#slash .cut{position:absolute;left:-10%;top:50%;width:120%;height:4px;background:linear-gradient(90deg,transparent,#fff 20%,#c9f6ff 50%,#fff 80%,transparent);box-shadow:0 0 18px #fff,0 0 42px var(--acc);transform-origin:left center;animation:cut .22s ease-out forwards}
+@keyframes cut{from{transform:rotate(var(--r)) scaleX(0)}to{transform:rotate(var(--r)) scaleX(1)}}
+#slash .fl{position:absolute;inset:0;background:#fff;opacity:0;animation:fl .45s ease-out}
+@keyframes fl{30%{opacity:.22}100%{opacity:0}}
+#slash .hf{position:absolute;left:0;right:0;top:42%;text-align:center;font:800 clamp(40px,11vw,104px) Oxanium,sans-serif;color:var(--red);text-shadow:0 0 30px #ff2d55}
+#slash .a{clip-path:polygon(0 0,100% 0,100% 40%,0 60%);animation:ha .8s .2s ease-in forwards}
+#slash .b{clip-path:polygon(0 60%,100% 40%,100% 100%,0 100%);animation:hb .8s .2s ease-in forwards}
+@keyframes ha{to{transform:translate(-40px,-60px) rotate(-5deg);opacity:0}}
+@keyframes hb{to{transform:translate(40px,60px) rotate(5deg);opacity:0}}
+#slash .ar{position:absolute;left:0;right:0;top:60%;text-align:center;font:800 clamp(28px,7vw,60px) Oxanium,sans-serif;color:var(--pur);text-shadow:0 0 30px var(--pur);opacity:0;animation:ar 1.2s .7s forwards}
+@keyframes ar{30%{opacity:1;transform:scale(1.08)}80%{opacity:1}100%{opacity:0}}
+.shake{animation:sk .3s}
+@keyframes sk{25%{transform:translate(6px,-3px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
+</style>
+<div id="slash"></div>
+<div id="modal"><div class="win" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+{
+const STATS=[['СИЛ','Сила'],['ИНТ','Интеллект'],['ВОЛ','Воля'],['БИЗ','Бизнес'],['ТВР','Творчество']];
+const P={
+war:{n:'Воин',s:'СИЛ',d:'Тело, сила, выносливость',q:[['Отжимания 20','Отжимания 100'],['Приседания 30','Приседания 150'],['Прогулка 3 км','Пробежка 5 км'],['Планка 1 мин','Планка 5 мин суммарно'],['Пресс 20','Пресс 100']],sp:[['Берсерк','hard'],['Страж','shield']]},
+sage:{n:'Мудрец',s:'ИНТ',d:'Знания, языки, навыки',q:[['Прочитать 10 страниц','Прочитать 50 страниц'],['Онлайн-урок 20 мин','Курс 1,5 часа'],['Выучить 10 слов','Выучить 40 слов'],['Конспект прочитанного','Объяснить тему вслух за 5 мин'],['Решить 3 задачи','Решить 15 задач']],sp:[['Архимаг','hard'],['Хранитель знаний','shield']]},
+biz:{n:'Делец',s:'БИЗ',d:'Онлайн-проекты и деньги',q:[['1 час над онлайн-проектом','4 часа глубокой работы'],['Опубликовать 1 пост','Выпустить 3 ролика или поста'],['Разобрать 1 успешный кейс','Разобрать 5 кейсов, выписать идеи'],['Записать доходы и расходы','План недели с цифрами'],['Улучшить 1 вещь в продукте','Выкатить новую функцию']],sp:[['Магнат','hard'],['Стратег','shield']]},
+monk:{n:'Аскет',s:'ВОЛ',d:'Дисциплина и контроль',q:[['Первый час без телефона','Без соцсетей до вечера'],['Медитация 5 мин','Медитация 25 мин'],['Подъём до 7:30','Подъём до 6:00'],['Без сладкого','Без сахара и фастфуда'],['Холодный душ 30 сек','Холодный душ 3 мин']],sp:[['Железная воля','hard'],['Бессмертный','shield']]},
+sword:{n:'Мечник',s:'СИЛ',d:'Катана, техника, баланс',q:[['50 махов бокеном','300 махов бокеном'],['Стойки 5 мин','Стойки 20 мин без перерыва'],['Растяжка 10 мин','Растяжка 30 мин'],['Баланс на одной ноге 1 мин','Баланс 5 мин с закрытыми глазами'],['Отработка одного удара 10 мин','Ката 30 мин'],['Уход за клинком и осмотр катаны','Тамэсигири: 3 чистых среза на открытом месте, рядом никого']],sp:[['Самурай','hard'],['Ронин','shield']]},
+art:{n:'Творец',s:'ТВР',d:'Контент, дизайн, тексты',q:[['Скетч 10 мин','Законченная работа'],['Написать 200 слов','Написать 1500 слов'],['Смонтировать короткий ролик','Ролик с озвучкой и эффектами'],['Придумать 5 идей','Придумать 30 идей'],['30 мин практики навыка','2 часа практики навыка']],sp:[['Визионер','hard'],['Муза','shield']]}
+};
+const COMMON=[['Выпить 2 л воды','2 л воды и ни одной газировки'],['Уборка 10 мин','Генеральная уборка комнаты'],['Лечь до 00:00','Лечь до 23:00']];
+const EMQ=[['Срочно: 30 приседаний','СИЛ'],['Срочно: 15 минут чтения','ИНТ'],['Срочно: 30 минут без телефона','ВОЛ'],['Срочно: сделай одну задачу, которую откладывал','БИЗ'],['Срочно: запиши 3 идеи для контента','ТВР'],['Срочно: 40 отжиманий за любое число подходов','СИЛ'],['Срочно: выучи 5 новых слов','ИНТ']];
+const BOSSES=[
+{n:'Лень',d:'Шепчет «завтра начнёшь». Сильнее всего утром.',h:['Встать по первому будильнику 3 дня подряд','Сделать дело, которое откладывал больше недели','Тренировка 30 мин 3 дня подряд']},
+{n:'Король Дофамина',d:'Кормит тебя быстрым удовольствием и крадёт энергию.',h:['Целый день без коротких видео: Reels, Shorts, TikTok','Удалить соцсети с телефона на 48 часов','Ни одной игры до вечера 3 дня подряд']},
+{n:'Прокрастинация',d:'Прячет главное за кучей мелких дел.',h:['Закончить одну начатую задачу полностью','2 часа работы по таймеру, телефон в другой комнате','Составить план недели и сделать первый пункт сегодня']},
+{n:'Страх начала',d:'Не даёт сделать первый шаг. Исчезает после первого удара.',h:['Сделать первый шаг в проекте, о котором давно думаешь','Выложить свою работу публично','Написать человеку, у которого можно поучиться']},
+{n:'Бесконечная лента',d:'Съедает часы, пока ты листаешь.',h:['Экранное время меньше 2 часов за день','Телефон вне спальни 3 ночи подряд','Час книги вместо скролла']},
+{n:'Тень сомнений',d:'Говорит, что у тебя не получится.',h:['Записать 10 своих побед за жизнь','Довести до конца то, в чём не был уверен','Пройти хардкор-квест 3 дня подряд']},
+{n:'Хаос',d:'Беспорядок вокруг — беспорядок в голове.',h:['Разобрать рабочее место полностью','Навести порядок в телефоне и файлах','Расписать бюджет на месяц']},
+{n:'Слабость тела',d:'Делает тебя медленным и усталым.',h:['10 000 шагов за один день','Тренировка 45 минут','5 дней без фастфуда и сладкой газировки']}
+];
+const bd=()=>BOSSES.find(x=>x.n===S.boss.n)||BOSSES[0];
+function hitBoss(dmg,why){const b=S.boss;if(!b||b.dead)return;b.hp=Math.max(0,b.hp-dmg);if(why)log('Удар по боссу: '+why+' (−'+dmg+')');if(!b.hp){b.dead=true;S.kills++;(S.shadows=S.shadows||[]).push({n:b.n,d:S.day});gain(700,200);log('[СИСТЕМА] Арисе! «'+b.n+'» вступает в армию теней');title('Победитель: '+b.n);toast('БОСС ПОВЕРЖЕН — АРИСЕ!')}}
+const RAR=[['Обычный',60,30,10],['Редкий',28,80,30],['Эпический',10,200,80],['Легендарный',2,500,250]];
+const SPEC_INFO={hard:'+50% опыта за хардкорные варианты',shield:'Щит серии: раз в неделю пропуск не сбрасывает серию'};
+const KEY='sistema-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ds(new Date());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const gap=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const wk=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return ds(d)};
+const need=l=>100+l*50;
+const rankOf=l=>l<5?'E':l<10?'D':l<20?'C':l<35?'B':l<50?'A':'S';
+const mult=()=>1+Math.min(S.streak,30)*0.03;
+function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+
+const fresh=()=>({path:null,lvl:1,xp:0,gold:0,st:Object.fromEntries(STATS.map(s=>[s[0],1])),pts:0,streak:0,best:0,day:'',quests:[],opened:false,dailyDone:false,em:null,emUsed:false,boss:null,spec:null,shield:0,titles:['Новичок'],title:'Новичок',penalty:false,kills:0,
+shadows:[],shop:[{n:'Серия Solo Leveling',c:40},{n:'Серия сериала',c:30},{n:'Вкусняшка',c:50},{n:'Час игр',c:80},{n:'Покупка мечты',c:1000}],custom:[],log:[]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const log=m=>{const d=new Date();S.log.unshift(pad(d.getHours())+':'+pad(d.getMinutes())+' '+m);S.log=S.log.slice(0,40)};
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function title(t){if(!S.titles.includes(t)){S.titles.push(t);log('Получен титул «'+t+'»');toast('Новый титул: '+t)}}
+
+function gen(){
+  const r=rng(S.day+S.path),p=P[S.path],pool=p.q.map((q,i)=>i).sort(()=>r()-.5),qs=[];
+  pool.slice(0,3).forEach(i=>qs.push({t:p.q[i],s:p.s,tag:p.n}));
+  qs.push({t:COMMON[Math.floor(r()*COMMON.length)],s:'ВОЛ',tag:'Общий'});
+  const others=Object.keys(P).filter(k=>k!==S.path),o=P[others[Math.floor(r()*others.length)]];
+  qs.push({t:o.q[Math.floor(r()*o.q.length)],s:o.s,tag:'Побочный · '+o.n,opt:1});
+  S.custom.forEach(c=>qs.push({t:[c.n,c.n+' ×2'],s:c.s,tag:'Свой'}));
+  if(S.penalty)qs.unshift({t:['Штрафная зона: 50 приседаний и 30 мин без телефона','Штрафная зона: 100 приседаний и 2 часа без телефона'],s:'ВОЛ',tag:'Штраф',pen:1});
+  return qs.map((q,i)=>({...q,id:i,done:0}));
+}
+function roll(){
+  const t=today();
+  const w=wk();
+  if(!S.boss||S.boss.wk!==w){const i=Math.floor(gap('2026-01-05',w)/7);S.boss={wk:w,n:BOSSES[((i%BOSSES.length)+BOSSES.length)%BOSSES.length].n,hp:60,max:60,dead:false,hits:[0,0,0]};if(S.spec&&P[S.path].sp.find(x=>x[0]===S.spec)?.[1]==='shield')S.shield=1}
+  if(S.day===t)return;
+  if(S.day){
+    const ok=S.dailyDone&&gap(S.day,t)===1;
+    if(!ok){
+      if(S.shield>0&&S.streak>0){S.shield--;log('Щит серии поглотил пропуск')}
+      else{if(S.streak>0)log('Серия сброшена: '+S.streak+' дн.');S.streak=0}
+      S.penalty=true;log('[СИСТЕМА] Ежедневный квест провален. Активирована штрафная зона.');
+    }else S.penalty=false;
+  }
+  S.day=t;S.quests=gen();S.opened=false;S.dailyDone=false;S.emUsed=false;S.em=null;
+  if(Math.random()<.35)spawnEm(true);
+  save();
+}
+function spawnEm(auto){const e=EMQ[Math.floor(Math.random()*EMQ.length)];S.em={t:e[0],s:e[1],until:Date.now()+3600e3};S.emUsed=true;log('[СИСТЕМА] Срочный квест: '+e[0]);if(!auto)toast('⚠ Срочный квест!')}
+function gain(xp,gold){
+  const pr=rankOf(S.lvl);S.xp+=Math.round(xp);S.gold+=Math.round(gold);
+  while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts+=3;log('Уровень повышен до '+S.lvl+' (+3 очка)');toast('LEVEL UP → '+S.lvl)}
+  const nr=rankOf(S.lvl);if(nr!==pr){log('Новый ранг: '+nr);title('Охотник ранга '+nr)}
+  if(S.lvl>=5&&!S.spec)setTimeout(specModal,700);
+}
+function doQuest(id,v){
+  const q=S.quests.find(x=>x.id===id);if(!q||q.done)return;q.done=v;
+  const sp=S.spec&&P[S.path].sp.find(x=>x[0]===S.spec)?.[1];
+  let xp=(v===2?50:20)*mult()*(v===2&&sp==='hard'?1.5:1);if(q.opt)xp*=1.3;
+  gain(xp,v===2?12:5);S.st[q.s]+=v;
+  const wasDead=S.boss&&S.boss.dead;hitBoss(v===2?5:2);if(S.boss&&S.boss.dead&&!wasDead)slash(S.boss.n,true);else if(v===2)slash(null,false);
+  if(q.pen){S.penalty=false;log('Штрафная зона пройдена')}
+  log((v===2?'Хардкор: ':'')+q.t[v-1]);
+  if(!S.dailyDone&&S.quests.filter(x=>!x.opt).every(x=>x.done)){S.dailyDone=true;S.streak++;S.best=Math.max(S.best,S.streak);log('Ежедневный квест выполнен. Серия: '+S.streak);toast('Ежедневка закрыта! Сундук доступен');
+    if(S.streak>=3)title('Пробуждённый');if(S.streak>=7)title('Неудержимый');if(S.streak>=30)title('Легенда дисциплины')}
+  save();render();
+}
+function openChest(){
+  if(!S.dailyDone||S.opened)return;S.opened=true;
+  let x=Math.random()*100,r=RAR[0];for(const k of RAR){if(x<k[1]){r=k;break}x-=k[1]}
+  const i=RAR.indexOf(r);gain(r[2],r[3]);if(i===3)title('Избранный Системой');log('Сундук: '+r[0]+' (+'+r[2]+' XP, +'+r[3]+' зол.)');
+  modal(`<h2>Сундук открыт</h2><div class="big r${i}">${r[0]}</div><p style="text-align:center">+${r[2]} опыта · +${r[3]} золота</p><div style="text-align:center"><button class="pri" data-close>Забрать</button></div>`);
+  save();render();
+}
+function emDone(){if(!S.em)return;const s=S.em.s;gain(100*mult(),25);S.st[s]+=2;log('Срочный квест выполнен');S.em=null;save();render();toast('Срочный квест выполнен: +100 XP')}
+
+let ac,st;
+function snd(kill){if(S.sound===false)return;try{const A=window.AudioContext||window.webkitAudioContext;ac=ac||new A();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,sr=ac.sampleRate,len=Math.floor(sr*.35),buf=ac.createBuffer(1,len,sr),d=buf.getChannelData(0);
+for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+const s=ac.createBufferSource();s.buffer=buf;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.5;f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(7000,t+.22);
+const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.35);s.connect(f).connect(g).connect(ac.destination);s.start(t);
+const o=ac.createOscillator(),og=ac.createGain();o.type='triangle';o.frequency.value=kill?1568:2637;og.gain.setValueAtTime(.0001,t+.1);og.gain.exponentialRampToValueAtTime(.22,t+.11);og.gain.exponentialRampToValueAtTime(.0001,t+(kill?1.4:.6));o.connect(og).connect(ac.destination);o.start(t+.1);o.stop(t+1.5);
+if(kill){const b=ac.createOscillator(),bg=ac.createGain();b.type='sine';b.frequency.setValueAtTime(120,t+.15);b.frequency.exponentialRampToValueAtTime(35,t+.9);bg.gain.setValueAtTime(.0001,t+.15);bg.gain.exponentialRampToValueAtTime(.7,t+.18);bg.gain.exponentialRampToValueAtTime(.0001,t+1);b.connect(bg).connect(ac.destination);b.start(t+.15);b.stop(t+1.1)}}catch(e){}}
+function slash(name,kill){snd(kill);const el=$('slash'),r=(-35+Math.random()*25).toFixed(1)+'deg';
+  el.innerHTML=`<div class="fl"></div><div class="cut" style="--r:${r}"></div>${name?`<div class="hf a">${esc(name)}</div><div class="hf b">${esc(name)}</div>`:''}${kill?'<div class="ar">АРИСЕ!</div>':''}`;
+  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+  const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
+  clearTimeout(st);st=setTimeout(()=>el.classList.remove('on'),kill?2000:name?1100:450)}
+function modal(h){$('mbox').innerHTML=h;$('modal').classList.add('on')}
+function close(){$('modal').classList.remove('on')}
+let pick=null;
+function pathModal(first){
+  pick=S.path;
+  modal(`<h2>${first?'Система активирована':'Выбор пути'}</h2><p class="lbl" style="font-size:15px">${first?'Игрок, выбери свой путь. Он определит основные квесты и характеристику. Побочные квесты других путей тоже будут приходить.':'Смена пути сбросит специализацию. Уровень и золото останутся.'}</p>
+  <div class="paths">${Object.entries(P).map(([k,p])=>`<button data-pick="${k}" class="${k===pick?'sel':''}"><b>${p.n}</b><span>${p.d}</span><span>Основа: ${p.s}</span></button>`).join('')}</div>
+  <div class="f"><button class="pri" id="goPath">Принять путь</button>${first?'':'<button data-close>Отмена</button>'}</div>`);
+}
+function specModal(){
+  if(S.spec||$('modal').classList.contains('on'))return;
+  const p=P[S.path];
+  modal(`<h2>Уровень 5: выбор специализации</h2><p class="lbl" style="font-size:15px">Система открыла развилку. Выбор навсегда для этого пути.</p>
+  <div class="paths">${p.sp.map(s=>`<button data-spec="${esc(s[0])}"><b>${s[0]}</b><span>${SPEC_INFO[s[1]]}</span></button>`).join('')}</div>`);
+}
+
+function render(){
+  if(!S.path){$('status').innerHTML='';return}
+  const p=P[S.path],r=rankOf(S.lvl),n=need(S.lvl);
+  $('status').innerHTML=`<div class="who"><div class="rank">${r}</div><div><div class="lbl">Путь: ${p.n}${S.spec?' · '+esc(S.spec):''}</div><h2>Уровень ${S.lvl}</h2><div class="t">${esc(S.title)}</div></div></div>
+  <div class="lbl" style="margin-top:14px">Опыт ${S.xp} / ${n}</div><div class="bar"><i style="width:${S.xp/n*100}%"></i></div>
+  <div class="nums"><div><span class="lbl">Серия</span><b style="color:var(--gold)">${S.streak} дн.</b></div><div><span class="lbl">Множитель</span><b>×${mult().toFixed(2)}</b></div><div><span class="lbl">Золото</span><b style="color:var(--gold)">${S.gold}</b></div></div>
+  ${STATS.map(([k,nm])=>`<div class="st"><span class="lbl" title="${nm}">${k}</span><div class="bar"><i style="width:${Math.min(100,S.st[k])}%"></i></div><b>${S.st[k]}</b><button data-pt="${k}" ${S.pts?'':'disabled'} aria-label="Добавить очко: ${nm}">+</button></div>`).join('')}
+  ${S.pts?`<div class="pts">Свободных очков: ${S.pts}</div>`:''}${S.shield?`<div class="pts">Щит серии: активен</div>`:''}`;
+
+  const req=S.quests.filter(q=>!q.opt),dn=req.filter(q=>q.done).length;
+  $('daily').innerHTML=`<div class="dh"><h2>Ежедневный квест</h2><span class="lbl">${dn} / ${req.length} · рекорд серии ${S.best}</span></div>
+  <div class="bar"><i style="width:${dn/req.length*100}%"></i></div>
+  ${S.quests.map(q=>`<div class="q ${q.done?'done':''} ${q.pen?'pen':''}"><div><div class="tg"><em>${esc(q.tag)}</em> · ${q.s}${q.opt?' · необязательный, +30% опыта':''}</div><div>${q.done?'✓ '+esc(q.t[q.done-1]):esc(q.t[0])}</div></div>
+  <div class="v">${q.done?'':`<button data-q="${q.id}" data-v="1">Обычный</button><button class="h" data-q="${q.id}" data-v="2" title="${esc(q.t[1])}">Хардкор: ${esc(q.t[1])}</button>`}</div></div>`).join('')}
+  <p class="lbl">Не закроешь обязательные квесты до полуночи — серия сгорит и завтра откроется штрафная зона.</p>`;
+
+  let ev;
+  if(S.em&&S.em.until>Date.now()){ev=`<h3 style="color:var(--red)">⚠ Срочный квест</h3><p>${esc(S.em.t)}</p><div class="timer" id="tm"></div><p class="lbl">Награда ×5: 100 опыта, 25 золота, +2 ${S.em.s}</p><button class="pri" id="emOk">Выполнено</button>`;$('event').classList.add('em')}
+  else{if(S.em){log('Срочный квест провален по времени');S.em=null;save()}$('event').classList.remove('em');
+    ev=`<h3>Сундук дня</h3><p class="chest">${S.opened?'Сундук на сегодня уже открыт. Завтра новый.':S.dailyDone?'Ежедневка закрыта — открывай!':'Закрой все обязательные квесты, чтобы открыть сундук.'}</p><p class="lbl">Шансы: обычный 60%, редкий 28%, эпический 10%, легендарный 2%</p>
+    <div class="f"><button class="gold" id="chest" ${S.dailyDone&&!S.opened?'':'disabled'}>Открыть сундук</button><button id="sig" ${S.emUsed?'disabled':''}>Сигнал системы</button></div><p class="lbl">«Сигнал системы» — раз в день вызвать срочный квест на 1 час.</p>`}
+  $('event').innerHTML=ev;tick();
+
+  const b=S.boss,B=bd();if(!b.hits)b.hits=[0,0,0];
+  $('boss').innerHTML=`<h3>Босс недели: ${esc(b.n)}</h3><p class="lbl" style="margin:0 0 8px">${esc(B.d)}</p><div class="lbl">HP ${b.hp} / ${b.max}</div><div class="bar hp"><i style="width:${b.hp/b.max*100}%"></i></div>
+  ${b.dead?'<p style="color:var(--grn)">Повержен! Он теперь в твоей армии теней. Новый босс придёт в понедельник.</p>':`<p class="lbl">Реальные испытания — удар −15:</p>${B.h.map((t,k)=>`<div class="q ${b.hits[k]?'done':''}" style="margin:6px 0"><div>${b.hits[k]?'✓ ':''}${esc(t)}</div><div class="v">${b.hits[k]?'':`<button class="h" data-hit="${k}">Удар</button>`}</div></div>`).join('')}<p class="lbl">Каждый обычный квест тоже бьёт: −2, хардкор −5. Награда: 700 опыта, 200 золота, титул и тень в армию.</p>`}<p class="lbl">Боссов побеждено: ${S.kills}</p>`;
+
+  $('shop').innerHTML=`<h3>Магазин наград</h3><ul>${S.shop.map((s,i)=>`<li><span>${esc(s.n)} <span class="lbl">· ${s.c} зол.</span></span><span style="display:flex;gap:6px"><button data-buy="${i}" ${S.gold>=s.c?'':'disabled'}>Купить</button><button data-del="${i}" aria-label="Удалить">×</button></span></li>`).join('')}</ul>
+  <form class="f" id="fs"><input id="sn" placeholder="Своя награда" maxlength="40"><input id="sc" type="number" min="1" placeholder="Цена" style="flex:0 1 90px"><button>Добавить</button></form><p class="lbl">Покупай реальные удовольствия только за золото — так отдых становится наградой.</p>`;
+
+  $('custom').innerHTML=`<h3>Свои ежедневные квесты</h3><ul style="list-style:none;padding:0;margin:0">${S.custom.map((c,i)=>`<li style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)"><span>${esc(c.n)} <span class="lbl">· ${c.s}</span></span><button data-cdel="${i}" aria-label="Удалить">×</button></li>`).join('')||'<li class="lbl">Пока пусто. Добавь то, что хочешь делать каждый день.</li>'}</ul>
+  <form class="f" id="fc"><input id="cn" placeholder="Например: 20 мин английского" maxlength="60"><select id="cs">${STATS.map(s=>`<option>${s[0]}</option>`).join('')}</select><button>Добавить</button></form><p class="lbl">Появится в ежедневке со следующего дня.</p>`;
+
+  $('titles').innerHTML=`<h3>Титулы</h3><div>${S.titles.map(t=>`<span data-title="${esc(t)}" class="${t===S.title?'on':''}">${esc(t)}</span>`).join('')}</div><p class="lbl">Нажми на титул, чтобы надеть. Скрытые титулы: серии 3, 7 и 30 дней, ранги, боссы, легендарный сундук.</p>`;
+  const sh=S.shadows||[];
+  $('army').innerHTML=sh.length?sh.map((s,i)=>`<li><span>Тень №${i+1}: ${esc(s.n)}</span><span class="lbl">${esc(s.d)}</span></li>`).join(''):'<li class="lbl">Пока пусто. Победи первого босса недели.</li>';
+  $('armyNext').textContent=b.dead?'Следующая цель появится в понедельник.':'Следующая цель: «'+b.n+'». Осталось '+b.hp+' HP.';
+  $('log').innerHTML=`<h3>Журнал системы</h3><ul>${S.log.slice(0,12).map(l=>`<li><b>${esc(l.slice(0,5))}</b> ${esc(l.slice(6))}</li>`).join('')}</ul>`;
+}
+function tick(){const el=$('tm');if(!el||!S.em)return;const s=Math.max(0,Math.floor((S.em.until-Date.now())/1000));el.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(!s)render()}
+setInterval(()=>{tick();if(S.path&&S.day!==today()){roll();render()}},1000);
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-title]');if(!t)return;
+  if(t.dataset.close!==undefined)return close();
+  if(t.dataset.q)return doQuest(+t.dataset.q,+t.dataset.v);
+  if(t.dataset.pt&&S.pts){S.pts--;S.st[t.dataset.pt]++;save();return render()}
+  if(t.dataset.pick){pick=t.dataset.pick;document.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('sel',b===t));return}
+  if(t.dataset.spec){S.spec=t.dataset.spec;const k=P[S.path].sp.find(x=>x[0]===S.spec)[1];if(k==='shield')S.shield=1;log('Специализация: '+S.spec);title(S.spec);close();save();return render()}
+  if(t.dataset.buy){const s=S.shop[+t.dataset.buy];if(S.gold>=s.c){S.gold-=s.c;log('Куплено: '+s.n);toast('Награда твоя: '+s.n);save();render()}return}
+  if(t.dataset.del){S.shop.splice(+t.dataset.del,1);save();return render()}
+  if(t.dataset.cdel){S.custom.splice(+t.dataset.cdel,1);save();return render()}
+  if(t.dataset.hit){const k=+t.dataset.hit;if(!S.boss.hits[k]&&!S.boss.dead){S.boss.hits[k]=1;gain(60*mult(),15);hitBoss(15,bd().h[k]);slash(S.boss.n,S.boss.dead);save();render()}return}
+  if(t.dataset.title){S.title=t.dataset.title;save();return render()}
+  if(t.id==='goPath'){if(!pick)return toast('Выбери путь');const first=!S.path;if(S.path!==pick){if(!first)S.spec=null;S.path=pick;if(first)S.st[P[pick].s]+=5;log('Выбран путь: '+P[pick].n);if(S.day===today())S.quests=gen().map(q=>{const o=S.quests.find(x=>x.t[0]===q.t[0]);return o?{...q,done:o.done}:q})}close();roll();save();return render()}
+  if(t.id==='chest')return openChest();
+  if(t.id==='sig'&&!S.emUsed){spawnEm();save();return render()}
+  if(t.id==='emOk')return emDone();
+  if(t.id==='bSnd'){S.sound=S.sound===false;save();t.textContent='Звук: '+(S.sound===false?'выкл':'вкл');return}
+  if(t.id==='bPath')return pathModal(false);
+  if(t.id==='bReset')return modal(`<h2>Сбросить прогресс?</h2><p>Уровень, серия, золото и титулы обнулятся. Это нельзя отменить.</p><div class="f"><button class="pri" id="rsOk" style="background:var(--red);border-color:var(--red)">Сбросить всё</button><button data-close>Отмена</button></div>`);
+  if(t.id==='rsOk'){S=fresh();save();close();render();return pathModal(true)}
+});
+document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='fs'){const n=$('sn').value.trim(),c=+$('sc').value;if(n&&c>0){S.shop.push({n,c});save();render()}}
+  if(e.target.id==='fc'){const n=$('cn').value.trim();if(n){S.custom.push({n,s:$('cs').value});log('Добавлен свой квест: '+n);save();render()}}
+});
+
+$('bSnd').textContent='Звук: '+(S.sound===false?'выкл':'вкл');
+if(!S.path){pathModal(true)}else{roll();render()}
+}
+</script>
+</body>
+</html>

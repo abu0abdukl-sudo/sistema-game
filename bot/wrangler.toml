@@ -1,0 +1,15 @@
+name = "sistema-bot"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Создай KV: npx wrangler kv namespace create USERS — и вставь id сюда
+[[kv_namespaces]]
+binding = "USERS"
+id = "ВСТАВЬ_ID_KV"
+
+[vars]
+GAME_URL = ""
+
+# Время по UTC. Бишкек = UTC+6: 09:00, 14:00, 20:00, 23:00
+[triggers]
+crons = ["0 3 * * *", "0 8 * * *", "0 14 * * *", "0 17 * * *"]
