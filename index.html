@@ -48,11 +48,30 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .st button{min-height:36px;padding:0;width:44px}
 .pts{color:var(--grn);font-size:14px;margin-top:6px}
 </style>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:#060a14ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);margin-bottom:16px}
+.nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}
+.nav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;color:var(--mut);text-decoration:none;font:700 16px Oxanium,sans-serif;border:1px solid transparent;position:relative}
+.nav a.on{color:var(--acc);border-color:var(--ln);background:var(--pn2);box-shadow:0 0 18px -6px var(--acc)}
+.nav a i{font-style:normal;font:600 11px Inter;background:var(--red);color:#fff;border-radius:99px;padding:1px 6px}
+.nav a i.g{background:var(--gold);color:#1d1400}
+.shopg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+@media(max-width:860px){.shopg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-top:1px solid var(--ln);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}.nav a{flex-direction:column;gap:0;font-size:13px}body{padding-bottom:80px}}
+</style>
+<nav class="nav" aria-label="Страницы"><div class="wrap">
+<a href="#status">Статус <i id="nb1" hidden></i></a>
+<a href="#battle">Битва <i id="nb2" hidden></i></a>
+<a href="#shop">Магазин <i id="nb3" class="g" hidden></i></a>
+<a href="#hall">Зал</a>
+</div></nav>
 <main class="wrap">
+<div class="page" id="p-status">
 <section class="top">
 <div class="win" id="status"></div>
 <div class="win" id="daily"></div>
 </section>
+</div>
 
 <style>
 .q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--ln);border-radius:10px;margin:8px 0;background:#08122a}
@@ -81,15 +100,10 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .titles span{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:13px;cursor:pointer}
 .titles span.on{background:var(--gold);color:#1d1400}
 </style>
-<section class="row3">
-<div class="win" id="event"></div>
-<div class="win boss" id="boss"></div>
-<div class="win shop" id="shop"></div>
-</section>
 <style>
 .hall{margin-top:16px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
 @media(max-width:860px){.hall{grid-template-columns:minmax(0,1fr)}}
-.hall h2{font-size:26px;color:var(--pur);text-shadow:0 0 20px #b77bff88;margin-bottom:4px}
+.hall h2,.army h2{font-size:26px;color:var(--pur);text-shadow:0 0 20px #b77bff88;margin-bottom:4px}
 .lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
 .lk a{display:block;padding:12px 14px;border:1px solid #3b2a66;border-radius:10px;background:#120d26;color:var(--ink);text-decoration:none;min-height:44px}
 .lk a:hover,.lk a:focus-visible{border-color:var(--pur);box-shadow:0 0 16px #b77bff55}
@@ -97,7 +111,29 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .army li{padding:8px 0;border-bottom:1px solid #2a1f4d;display:flex;justify-content:space-between;gap:8px}
 .army ul{list-style:none;margin:0;padding:0}
 </style>
-<section class="hall">
+<div class="page" id="p-battle" hidden>
+<section class="row3" style="margin-top:0">
+<div class="win" id="event"></div>
+<div class="win boss" id="boss"></div>
+<div class="win army" style="border-color:#3b2a66">
+<h2>Армия теней</h2>
+<p class="lbl">Каждый поверженный босс недели становится твоей тенью. Чем больше армия, тем больше сражений ты выиграл в реальной жизни.</p>
+<ul id="army"></ul>
+<p class="lbl" id="armyNext"></p>
+</div>
+</section>
+</div>
+<div class="page" id="p-shop" hidden>
+<section class="shopg">
+<div class="win shop" id="shop"></div>
+<div style="display:grid;gap:16px;align-content:start">
+<div class="win" id="custom"></div>
+<div class="win titles" id="titles"></div>
+</div>
+</section>
+</div>
+<div class="page" id="p-hall" hidden>
+<section class="hall" style="margin-top:0">
 <div class="win" style="border-color:#3b2a66">
 <h2>Зал Охотника</h2>
 <p class="lbl">Трейлеры, бои и где смотреть Solo Leveling. Ссылки открываются на официальных сайтах и в поиске YouTube.</p>
@@ -112,20 +148,12 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 <a href="https://www.netflix.com/title/81749761" target="_blank" rel="noopener"><b>Смотреть: Netflix</b><span>Если доступно в твоей стране</span></a>
 <a href="https://sololeveling-anime.net" target="_blank" rel="noopener"><b>Официальный сайт</b><span>sololeveling-anime.net</span></a>
 </div>
-<p class="lbl" style="margin-top:12px">Правило Охотника: серии смотри после закрытой ежедневки. Для этого в магазине есть награда «Серия Solo Leveling».</p>
+<p class="lbl" style="margin-top:12px">Правило Охотника: серии смотри после закрытой ежедневки. В магазине есть награда «Серия Solo Leveling».</p>
 </div>
-<div class="win army" style="border-color:#3b2a66">
-<h2>Армия теней</h2>
-<p class="lbl">Каждый поверженный босс недели становится твоей тенью. Чем больше армия, тем больше сражений ты выиграл в реальной жизни.</p>
-<ul id="army"></ul>
-<p class="lbl" id="armyNext"></p>
-</div>
-</section>
-<section class="row3" style="margin-bottom:40px">
-<div class="win" id="custom"></div>
-<div class="win titles" id="titles"></div>
 <div class="win log" id="log"></div>
 </section>
+</div>
+<div style="height:40px"></div>
 </main>
 
 <style>
@@ -138,7 +166,7 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .paths button b{display:block;font:700 20px Oxanium,sans-serif;color:var(--acc)}
 .paths button span{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:4px}
 .paths button.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-140%);background:#071024;border:1px solid var(--acc);color:var(--ink);padding:12px 18px;border-radius:10px;z-index:10;transition:transform .35s;box-shadow:0 0 30px #38cbff66;max-width:92vw;font-family:Oxanium}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-140%);background:#071024;border:1px solid var(--acc);color:var(--ink);padding:12px 18px;border-radius:10px;z-index:10;transition:transform .35s;box-shadow:0 0 30px #38cbff66;max-width:92vw;font-family:Oxanium,sans-serif}
 #toast.on{transform:translateX(-50%) translateY(0)}
 .big{font:800 clamp(30px,6vw,46px) Oxanium,sans-serif;text-align:center;margin:10px 0}
 .r0{color:#cfd8e6}.r1{color:var(--acc)}.r2{color:var(--pur)}.r3{color:var(--gold);text-shadow:0 0 20px var(--gold)}
@@ -192,6 +220,15 @@ function hitBoss(dmg,why){const b=S.boss;if(!b||b.dead)return;b.hp=Math.max(0,b.
 const RAR=[['Обычный',60,30,10],['Редкий',28,80,30],['Эпический',10,200,80],['Легендарный',2,500,250]];
 const SPEC_INFO={hard:'+50% опыта за хардкорные варианты',shield:'Щит серии: раз в неделю пропуск не сбрасывает серию'};
 const KEY='sistema-v1';
+const DEF_SHOP=[
+{n:'30 минут соцсетей',c:25,lim:1,after:1},
+{n:'Серия Solo Leveling',c:40,lim:2,after:1},
+{n:'1 час игр',c:60,lim:2,after:1},
+{n:'Вкусняшка или фастфуд',c:50,lim:1,after:1},
+{n:'Вечер с друзьями или кино',c:120,lim:1,after:1},
+{n:'Щит серии: выходной без потери серии',c:300,lim:1,shield:1},
+{n:'Цель: покупка мечты (копи)',c:1500,lim:1}];
+const OLD_SHOP=['Серия Solo Leveling','Серия сериала','Вкусняшка','Час игр','Покупка мечты'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -206,8 +243,9 @@ const mult=()=>1+Math.min(S.streak,30)*0.03;
 function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 
 const fresh=()=>({path:null,lvl:1,xp:0,gold:0,st:Object.fromEntries(STATS.map(s=>[s[0],1])),pts:0,streak:0,best:0,day:'',quests:[],opened:false,dailyDone:false,em:null,emUsed:false,boss:null,spec:null,shield:0,titles:['Новичок'],title:'Новичок',penalty:false,kills:0,
-shadows:[],shop:[{n:'Серия Solo Leveling',c:40},{n:'Серия сериала',c:30},{n:'Вкусняшка',c:50},{n:'Час игр',c:80},{n:'Покупка мечты',c:1000}],custom:[],log:[]});
+shadows:[],shopV:2,bought:{},shop:DEF_SHOP.map(x=>({...x})),custom:[],log:[]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+if(!S.shopV){S.shop=[...DEF_SHOP.map(x=>({...x})),...(S.shop||[]).filter(x=>!OLD_SHOP.includes(x.n))];S.shopV=2;S.bought={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const log=m=>{const d=new Date();S.log.unshift(pad(d.getHours())+':'+pad(d.getMinutes())+' '+m);S.log=S.log.slice(0,40)};
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -323,8 +361,14 @@ function render(){
   $('boss').innerHTML=`<h3>Босс недели: ${esc(b.n)}</h3><p class="lbl" style="margin:0 0 8px">${esc(B.d)}</p><div class="lbl">HP ${b.hp} / ${b.max}</div><div class="bar hp"><i style="width:${b.hp/b.max*100}%"></i></div>
   ${b.dead?'<p style="color:var(--grn)">Повержен! Он теперь в твоей армии теней. Новый босс придёт в понедельник.</p>':`<p class="lbl">Реальные испытания — удар −15:</p>${B.h.map((t,k)=>`<div class="q ${b.hits[k]?'done':''}" style="margin:6px 0"><div>${b.hits[k]?'✓ ':''}${esc(t)}</div><div class="v">${b.hits[k]?'':`<button class="h" data-hit="${k}">Удар</button>`}</div></div>`).join('')}<p class="lbl">Каждый обычный квест тоже бьёт: −2, хардкор −5. Награда: 700 опыта, 200 золота, титул и тень в армию.</p>`}<p class="lbl">Боссов побеждено: ${S.kills}</p>`;
 
-  $('shop').innerHTML=`<h3>Магазин наград</h3><ul>${S.shop.map((s,i)=>`<li><span>${esc(s.n)} <span class="lbl">· ${s.c} зол.</span></span><span style="display:flex;gap:6px"><button data-buy="${i}" ${S.gold>=s.c?'':'disabled'}>Купить</button><button data-del="${i}" aria-label="Удалить">×</button></span></li>`).join('')}</ul>
-  <form class="f" id="fs"><input id="sn" placeholder="Своя награда" maxlength="40"><input id="sc" type="number" min="1" placeholder="Цена" style="flex:0 1 90px"><button>Добавить</button></form><p class="lbl">Покупай реальные удовольствия только за золото — так отдых становится наградой.</p>`;
+  const bt=(S.bought&&S.bought.d===S.day)?S.bought.c:{};
+  $('shop').innerHTML=`<h3>Магазин наград</h3><p class="lbl" style="margin-top:-4px">Золото — это твоя заработанная свобода. Обычный день даёт примерно 30–60 золота, сундук — от 10 до 250.</p>
+  <div class="nums" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span class="lbl">Золото</span><b style="color:var(--gold)">${S.gold}</b></div><div><span class="lbl">Ежедневка</span><b style="color:${S.dailyDone?'var(--grn)':'var(--red)'}">${S.dailyDone?'закрыта':'не закрыта'}</b></div></div>
+  <ul>${S.shop.map((s,i)=>{const n=bt[s.n]||0,lim=s.lim||99,lock=s.after&&!S.dailyDone,can=S.gold>=s.c&&n<lim&&!lock;
+  return `<li><span>${esc(s.n)}<br><span class="lbl">${s.c} зол.${s.lim?` · сегодня ${n}/${s.lim}`:''}${lock?' · 🔒 после ежедневки':''}</span>${s.c>S.gold&&!lock?`<div class="bar" style="height:6px;margin:4px 0 0"><i style="width:${Math.min(100,S.gold/s.c*100)}%;background:var(--gold);box-shadow:none"></i></div>`:''}</span><span style="display:flex;gap:6px"><button data-buy="${i}" ${can?'':'disabled'}>Купить</button><button data-del="${i}" aria-label="Удалить">×</button></span></li>`}).join('')}</ul>
+  <form class="f" id="fs"><input id="sn" placeholder="Своя награда" maxlength="40"><input id="sc" type="number" min="1" placeholder="Цена" style="flex:0 1 90px"><button>Добавить</button></form>
+  <p class="lbl">Правила: развлечения открываются только после ежедневки, и у каждого есть дневной лимит. Купил — значит, правда делаешь это в жизни, без чувства вины. Не купил — не делаешь.</p>
+  <div class="f"><button id="shopReset">Вернуть стандартный набор</button></div>`;
 
   $('custom').innerHTML=`<h3>Свои ежедневные квесты</h3><ul style="list-style:none;padding:0;margin:0">${S.custom.map((c,i)=>`<li style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)"><span>${esc(c.n)} <span class="lbl">· ${c.s}</span></span><button data-cdel="${i}" aria-label="Удалить">×</button></li>`).join('')||'<li class="lbl">Пока пусто. Добавь то, что хочешь делать каждый день.</li>'}</ul>
   <form class="f" id="fc"><input id="cn" placeholder="Например: 20 мин английского" maxlength="60"><select id="cs">${STATS.map(s=>`<option>${s[0]}</option>`).join('')}</select><button>Добавить</button></form><p class="lbl">Появится в ежедневке со следующего дня.</p>`;
@@ -333,6 +377,8 @@ function render(){
   const sh=S.shadows||[];
   $('army').innerHTML=sh.length?sh.map((s,i)=>`<li><span>Тень №${i+1}: ${esc(s.n)}</span><span class="lbl">${esc(s.d)}</span></li>`).join(''):'<li class="lbl">Пока пусто. Победи первого босса недели.</li>';
   $('armyNext').textContent=b.dead?'Следующая цель появится в понедельник.':'Следующая цель: «'+b.n+'». Осталось '+b.hp+' HP.';
+  const und=S.quests.filter(q=>!q.opt&&!q.done).length,nb=(id,v)=>{const e=$(id);e.hidden=!v;e.textContent=v||''};
+  nb('nb1',und);nb('nb2',S.em&&S.em.until>Date.now()?'!':(b.dead?'':b.hp+' HP'));nb('nb3',S.gold);
   $('log').innerHTML=`<h3>Журнал системы</h3><ul>${S.log.slice(0,12).map(l=>`<li><b>${esc(l.slice(0,5))}</b> ${esc(l.slice(6))}</li>`).join('')}</ul>`;
 }
 function tick(){const el=$('tm');if(!el||!S.em)return;const s=Math.max(0,Math.floor((S.em.until-Date.now())/1000));el.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(!s)render()}
@@ -345,7 +391,9 @@ document.addEventListener('click',e=>{
   if(t.dataset.pt&&S.pts){S.pts--;S.st[t.dataset.pt]++;save();return render()}
   if(t.dataset.pick){pick=t.dataset.pick;document.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('sel',b===t));return}
   if(t.dataset.spec){S.spec=t.dataset.spec;const k=P[S.path].sp.find(x=>x[0]===S.spec)[1];if(k==='shield')S.shield=1;log('Специализация: '+S.spec);title(S.spec);close();save();return render()}
-  if(t.dataset.buy){const s=S.shop[+t.dataset.buy];if(S.gold>=s.c){S.gold-=s.c;log('Куплено: '+s.n);toast('Награда твоя: '+s.n);save();render()}return}
+  if(t.dataset.buy){const s=S.shop[+t.dataset.buy];if(!S.bought||S.bought.d!==S.day)S.bought={d:S.day,c:{}};const n=S.bought.c[s.n]||0;
+    if(S.gold>=s.c&&n<(s.lim||99)&&!(s.after&&!S.dailyDone)){S.gold-=s.c;S.bought.c[s.n]=n+1;if(s.shield){S.shield=(S.shield||0)+1;log('Куплен щит серии');toast('Щит серии активен')}else{log('Куплено: '+s.n);toast('Награда твоя: '+s.n)}save();render()}return}
+  if(t.id==='shopReset'){S.shop=[...DEF_SHOP.map(x=>({...x})),...S.shop.filter(x=>!DEF_SHOP.some(d=>d.n===x.n)&&!OLD_SHOP.includes(x.n))];save();return render()}
   if(t.dataset.del){S.shop.splice(+t.dataset.del,1);save();return render()}
   if(t.dataset.cdel){S.custom.splice(+t.dataset.cdel,1);save();return render()}
   if(t.dataset.hit){const k=+t.dataset.hit;if(!S.boss.hits[k]&&!S.boss.dead){S.boss.hits[k]=1;gain(60*mult(),15);hitBoss(15,bd().h[k]);slash(S.boss.n,S.boss.dead);save();render()}return}
@@ -365,6 +413,9 @@ document.addEventListener('submit',e=>{e.preventDefault();
 });
 
 $('bSnd').textContent='Звук: '+(S.sound===false?'выкл':'вкл');
+const PAGES=['status','battle','shop','hall'];
+function go(){const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'status';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+p);document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));window.scrollTo(0,0)}
+addEventListener('hashchange',go);go();
 if(!S.path){pathModal(true)}else{roll();render()}
 }
 </script>
