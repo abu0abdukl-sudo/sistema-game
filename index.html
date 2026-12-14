@@ -50,18 +50,19 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 </style>
 <style>
 .nav{position:sticky;top:0;z-index:5;background:#060a14ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);margin-bottom:16px}
-.nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}
+.nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-block:8px}
 .nav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;color:var(--mut);text-decoration:none;font:700 16px Oxanium,sans-serif;border:1px solid transparent;position:relative}
 .nav a.on{color:var(--acc);border-color:var(--ln);background:var(--pn2);box-shadow:0 0 18px -6px var(--acc)}
 .nav a i{font-style:normal;font:600 11px Inter;background:var(--red);color:#fff;border-radius:99px;padding:1px 6px}
 .nav a i.g{background:var(--gold);color:#1d1400}
 .shopg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
 @media(max-width:860px){.shopg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-top:1px solid var(--ln);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}.nav a{flex-direction:column;gap:0;font-size:13px}body{padding-bottom:80px}}
+@media(max-width:700px){.nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-top:1px solid var(--ln);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}.nav a{flex-direction:column;gap:0;font-size:12px}body{padding-bottom:80px}}
 </style>
 <nav class="nav" aria-label="Страницы"><div class="wrap">
 <a href="#status">Статус <i id="nb1" hidden></i></a>
 <a href="#battle">Битва <i id="nb2" hidden></i></a>
+<a href="#progress">Прогресс <i id="nb4" class="g" hidden></i></a>
 <a href="#shop">Магазин <i id="nb3" class="g" hidden></i></a>
 <a href="#hall">Зал</a>
 </div></nav>
@@ -123,10 +124,45 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 </div>
 </section>
 </div>
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+.grow{font:800 clamp(44px,9vw,72px) Oxanium,sans-serif;color:var(--grn);text-shadow:0 0 24px #4dffa666;line-height:1}
+.mc{border:1px solid var(--ln);border-radius:12px;padding:14px;margin:10px 0;background:#08122a}
+.mc .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.mc .hd b{font:700 18px Oxanium,sans-serif}.mc .pc{font:800 22px Oxanium,sans-serif}
+.up{color:var(--grn)}.dn{color:var(--red)}
+.spark{width:100%;height:44px;display:block;margin:8px 0}
+.wb{display:flex;align-items:flex-end;gap:6px;height:56px;margin:6px 0 2px}
+.wb div{flex:1;background:linear-gradient(0deg,#1f8fff,var(--acc));border-radius:4px 4px 0 0;min-height:2px}
+.wl{display:flex;gap:6px}.wl span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.ft{border:1px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0;background:#08122a}
+.ft .tier{display:flex;gap:4px;margin:8px 0}.ft .tier span{flex:1;text-align:center;font:700 13px Oxanium,sans-serif;padding:4px 0;border-radius:6px;border:1px solid var(--ln);color:var(--mut)}
+.ft .tier span.ok{background:var(--gold);color:#1d1400;border-color:var(--gold)}
+.ft .tier span.nx{border-color:var(--acc);color:var(--acc)}
+.prf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.prf div{border:1px solid var(--ln);border-radius:10px;padding:8px;font-size:13px;background:#08122a}
+.prf img{width:100%;border-radius:6px;display:block;margin-bottom:6px}
+.qx{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.qx input{width:90px;min-height:40px}.qx button{min-height:40px;padding:0 12px;font-size:13px}
+.qbar{height:6px;margin:6px 0 0}
+.tmr{font:700 16px Oxanium,sans-serif;color:var(--gold)}
+textarea{font:16px Inter,sans-serif;width:100%;min-height:80px;padding:10px;border-radius:8px;border:1px solid var(--ln);background:#071024;color:var(--ink)}
+</style>
+<div class="page" id="p-progress" hidden>
+<section class="pg">
+<div class="win" id="growth"></div>
+<div style="display:grid;gap:16px;align-content:start">
+<div class="win" id="feats"></div>
+<div class="win" id="proofs"></div>
+</div>
+</section>
+</div>
 <div class="page" id="p-shop" hidden>
 <section class="shopg">
 <div class="win shop" id="shop"></div>
 <div style="display:grid;gap:16px;align-content:start">
+<div class="win" id="money"></div>
 <div class="win" id="custom"></div>
 <div class="win titles" id="titles"></div>
 </div>
@@ -203,6 +239,23 @@ monk:{n:'Аскет',s:'ВОЛ',d:'Дисциплина и контроль',q:[
 sword:{n:'Мечник',s:'СИЛ',d:'Катана, техника, баланс',q:[['50 махов бокеном','300 махов бокеном'],['Стойки 5 мин','Стойки 20 мин без перерыва'],['Растяжка 10 мин','Растяжка 30 мин'],['Баланс на одной ноге 1 мин','Баланс 5 мин с закрытыми глазами'],['Отработка одного удара 10 мин','Ката 30 мин'],['Уход за клинком и осмотр катаны','Тамэсигири: 3 чистых среза на открытом месте, рядом никого']],sp:[['Самурай','hard'],['Ронин','shield']]},
 art:{n:'Творец',s:'ТВР',d:'Контент, дизайн, тексты',q:[['Скетч 10 мин','Законченная работа'],['Написать 200 слов','Написать 1500 слов'],['Смонтировать короткий ролик','Ролик с озвучкой и эффектами'],['Придумать 5 идей','Придумать 30 идей'],['30 мин практики навыка','2 часа практики навыка']],sp:[['Визионер','hard'],['Муза','shield']]}
 };
+const M={
+war:[{k:'push',n:'Отжимания',u:'раз',b:10,e:2,h:5,x:'Максимум отжиманий за один подход'},{k:'squat',n:'Приседания',u:'раз',b:20,e:2,h:5,x:'Максимум приседаний за подход'},{k:'plank',n:'Планка',u:'сек',b:30,e:2,h:5,tm:1,x:'Сколько секунд держишь планку'},{k:'abs',n:'Пресс',u:'раз',b:15,e:2,h:5,x:'Максимум скручиваний за подход'},{k:'run',n:'Ходьба или бег',u:'км',b:2,e:1,h:2.5,x:'Сколько км проходишь или пробегаешь без остановки'}],
+sage:[{k:'pages',n:'Чтение',u:'стр',b:10,e:1,h:3,x:'Сколько страниц читаешь за 20 минут'},{k:'study',n:'Учёба',u:'мин',b:20,e:1,h:3,tm:1,x:'Сколько минут учишься без отвлечений'},{k:'words',n:'Новые слова',u:'шт',b:10,e:1,h:3,x:'Сколько слов запоминаешь за раз'},{k:'tasks',n:'Задачи',u:'шт',b:3,e:1,h:3,x:'Сколько задач решаешь за час'}],
+biz:[{k:'deep',n:'Глубокая работа',u:'мин',b:45,e:1,h:3,tm:1,x:'Сколько минут работаешь над проектом без отвлечений'},{k:'posts',n:'Публикации',u:'шт',b:1,e:1,h:3,x:'Сколько постов или роликов делаешь за день'},{k:'cases',n:'Разбор кейсов',u:'шт',b:1,e:1,h:3,x:'Сколько кейсов разбираешь за час'},{k:'learn',n:'Обучение навыку',u:'мин',b:20,e:1,h:3,tm:1,x:'Сколько минут учишься новому навыку'}],
+monk:[{k:'nophone',n:'Без телефона утром',u:'мин',b:30,e:1,h:3,tm:1,x:'Сколько минут после подъёма живёшь без телефона'},{k:'med',n:'Медитация',u:'мин',b:5,e:1,h:4,tm:1,x:'Сколько минут сидишь в тишине'},{k:'cold',n:'Холодный душ',u:'сек',b:30,e:1,h:4,tm:1,x:'Сколько секунд выдерживаешь холодный душ'},{k:'focus',n:'Фокус без отвлечений',u:'мин',b:25,e:1,h:3,tm:1,x:'Сколько минут держишь фокус на одном деле'}],
+sword:[{k:'swing',n:'Махи бокеном',u:'раз',b:50,e:1,h:4,x:'Сколько махов делаешь без остановки'},{k:'stance',n:'Стойка',u:'мин',b:3,e:1,h:4,tm:1,x:'Сколько минут держишь стойку'},{k:'bal',n:'Баланс на одной ноге',u:'сек',b:30,e:1,h:4,tm:1,x:'Сколько секунд стоишь на одной ноге'},{k:'stretch',n:'Растяжка',u:'мин',b:10,e:1,h:3,tm:1,x:'Сколько минут растягиваешься'}],
+art:[{k:'write',n:'Текст',u:'слов',b:200,e:1,h:4,x:'Сколько слов пишешь за 20 минут'},{k:'practice',n:'Практика навыка',u:'мин',b:30,e:1,h:4,tm:1,x:'Сколько минут практикуешься без перерыва'},{k:'ideas',n:'Идеи',u:'шт',b:5,e:1,h:4,x:'Сколько идей придумываешь за 10 минут'},{k:'edit',n:'Монтаж',u:'мин',b:30,e:1,h:3,tm:1,x:'Сколько минут монтируешь без перерыва'}]};
+const ALLM=Object.values(M).flat();const MK=k=>ALLM.find(m=>m.k===k);
+const FEATS=[
+{c:'Хват',l:['Вис на турнике 30 сек','Вис на турнике 60 сек','Открыть банку энергетика, проткнув крышку пальцем (края острые, осторожно)','Вис на турнике 2 минуты','Вис на одной руке 20 сек','Вис на одной руке 60 сек']},
+{c:'Сила',l:['20 отжиманий подряд','40 отжиманий подряд','10 подтягиваний подряд','60 отжиманий подряд','20 подтягиваний подряд','Выход силой на турнике']},
+{c:'Выносливость',l:['2 км бегом без остановки','5 км бегом','Планка 3 минуты','10 км бегом','Планка 5 минут','Полумарафон 21 км']},
+{c:'Воля',l:['3 дня без коротких видео','Серия 7 дней в Системе','7 дней подряд подъём до 7:00','Серия 30 дней','30 дней без соцсетей по утрам','Серия 100 дней']},
+{c:'Ум',l:['Прочитать 1 книгу','Закончить онлайн-курс','Прочитать 5 книг','Выучить 1000 слов','Прочитать 20 книг','Свободно говорить на новом языке']},
+{c:'Деньги онлайн',l:['Первый доход онлайн','10 000 сом заработано онлайн','50 000 сом за месяц онлайн','100 000 сом за месяц онлайн','5 000 $ за месяц','10 000 $ за месяц']},
+{c:'Мечник',l:['100 махов без остановки','Стойка 10 минут','Чистый срез мата','500 махов за тренировку','Ката без ошибок 10 раз подряд','Тамэсигири: 3 среза подряд']}];
+const TIERS=['E','D','C','B','A','S'],TXP=[50,100,200,400,700,1200];
 const COMMON=[['Выпить 2 л воды','2 л воды и ни одной газировки'],['Уборка 10 мин','Генеральная уборка комнаты'],['Лечь до 00:00','Лечь до 23:00']];
 const EMQ=[['Срочно: 30 приседаний','СИЛ'],['Срочно: 15 минут чтения','ИНТ'],['Срочно: 30 минут без телефона','ВОЛ'],['Срочно: сделай одну задачу, которую откладывал','БИЗ'],['Срочно: запиши 3 идеи для контента','ТВР'],['Срочно: 40 отжиманий за любое число подходов','СИЛ'],['Срочно: выучи 5 новых слов','ИНТ']];
 const BOSSES=[
@@ -243,17 +296,18 @@ const mult=()=>1+Math.min(S.streak,30)*0.03;
 function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 
 const fresh=()=>({path:null,lvl:1,xp:0,gold:0,st:Object.fromEntries(STATS.map(s=>[s[0],1])),pts:0,streak:0,best:0,day:'',quests:[],opened:false,dailyDone:false,em:null,emUsed:false,boss:null,spec:null,shield:0,titles:['Новичок'],title:'Новичок',penalty:false,kills:0,
-shadows:[],shopV:2,bought:{},shop:DEF_SHOP.map(x=>({...x})),custom:[],log:[]});
+shadows:[],shopV:2,bought:{},shop:DEF_SHOP.map(x=>({...x})),custom:[],log:[],rec:{},vol:{},cnt:{},calib:{},feats:{},featD:{},myFeats:[],proofs:[],goals:[],dayMoney:100,moneyDay:''});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 if(!S.shopV){S.shop=[...DEF_SHOP.map(x=>({...x})),...(S.shop||[]).filter(x=>!OLD_SHOP.includes(x.n))];S.shopV=2;S.bought={}}
+for(const k of ['rec','vol','cnt','calib','feats','featD'])S[k]=S[k]||{};for(const k of ['myFeats','proofs','goals'])S[k]=S[k]||[];if(S.dayMoney==null)S.dayMoney=100;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const log=m=>{const d=new Date();S.log.unshift(pad(d.getHours())+':'+pad(d.getMinutes())+' '+m);S.log=S.log.slice(0,40)};
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 function title(t){if(!S.titles.includes(t)){S.titles.push(t);log('Получен титул «'+t+'»');toast('Новый титул: '+t)}}
 
 function gen(){
-  const r=rng(S.day+S.path),p=P[S.path],pool=p.q.map((q,i)=>i).sort(()=>r()-.5),qs=[];
-  pool.slice(0,3).forEach(i=>qs.push({t:p.q[i],s:p.s,tag:p.n}));
+  const r=rng(S.day+S.path),p=P[S.path],qs=[];
+  [...M[S.path]].sort(()=>r()-.5).slice(0,3).forEach(m=>{const [te,th]=tg(m);qs.push({mk:m.k,te,th,got:0,t:[m.n+': '+te+' '+m.u,m.n+': '+th+' '+m.u],s:p.s,tag:p.n})});
   qs.push({t:COMMON[Math.floor(r()*COMMON.length)],s:'ВОЛ',tag:'Общий'});
   const others=Object.keys(P).filter(k=>k!==S.path),o=P[others[Math.floor(r()*others.length)]];
   qs.push({t:o.q[Math.floor(r()*o.q.length)],s:o.s,tag:'Побочный · '+o.n,opt:1});
@@ -286,16 +340,16 @@ function gain(xp,gold){
   if(S.lvl>=5&&!S.spec)setTimeout(specModal,700);
 }
 function doQuest(id,v){
-  const q=S.quests.find(x=>x.id===id);if(!q||q.done)return;q.done=v;
+  const q=S.quests.find(x=>x.id===id);if(!q||(q.done||0)>=v)return;const pv=q.done||0;q.done=v;
   const sp=S.spec&&P[S.path].sp.find(x=>x[0]===S.spec)?.[1];
-  let xp=(v===2?50:20)*mult()*(v===2&&sp==='hard'?1.5:1);if(q.opt)xp*=1.3;
-  gain(xp,v===2?12:5);S.st[q.s]+=v;
-  const wasDead=S.boss&&S.boss.dead;hitBoss(v===2?5:2);if(S.boss&&S.boss.dead&&!wasDead)slash(S.boss.n,true);else if(v===2)slash(null,false);
+  let xp=((v===2?50:20)-(pv?20:0))*mult()*(v===2&&sp==='hard'?1.5:1);if(q.opt)xp*=1.3;
+  gain(xp,(v===2?12:5)-(pv?5:0));S.st[q.s]+=v-pv;if(q.mk&&!pv)S.cnt[q.mk]=(S.cnt[q.mk]||0)+1;
+  const wasDead=S.boss&&S.boss.dead;hitBoss((v===2?5:2)-(pv?2:0));if(S.boss&&S.boss.dead&&!wasDead)slash(S.boss.n,true);else if(v===2)slash(null,false);
   if(q.pen){S.penalty=false;log('Штрафная зона пройдена')}
   log((v===2?'Хардкор: ':'')+q.t[v-1]);
   if(!S.dailyDone&&S.quests.filter(x=>!x.opt).every(x=>x.done)){S.dailyDone=true;S.streak++;S.best=Math.max(S.best,S.streak);log('Ежедневный квест выполнен. Серия: '+S.streak);toast('Ежедневка закрыта! Сундук доступен');
     if(S.streak>=3)title('Пробуждённый');if(S.streak>=7)title('Неудержимый');if(S.streak>=30)title('Легенда дисциплины')}
-  save();render();
+  save();render();if(v===2)setTimeout(()=>proofModal(q.t[1]),q.mk?500:900);
 }
 function openChest(){
   if(!S.dailyDone||S.opened)return;S.opened=true;
@@ -334,6 +388,42 @@ function specModal(){
   <div class="paths">${p.sp.map(s=>`<button data-spec="${esc(s[0])}"><b>${s[0]}</b><span>${SPEC_INFO[s[1]]}</span></button>`).join('')}</div>`);
 }
 
+function lastRec(k){const a=S.rec[k];return a&&a.length?a[a.length-1].v:null}
+function firstRec(k){const a=S.rec[k];return a&&a.length?a[0].v:null}
+function rnd(m,x){return m.u==='км'?Math.round(x*10)/10:x>30?Math.round(x/5)*5:Math.max(1,Math.ceil(x))}
+function tg(m){const R=lastRec(m.k)??m.b,W=R*(1+Math.min(.2,.02*(S.cnt[m.k]||0)));return[rnd(m,W*m.e),rnd(m,W*m.h)]}
+function grow(k){const a=S.rec[k];if(!a||a.length<2||!a[0].v)return null;return (a[a.length-1].v-a[0].v)/a[0].v*100}
+function totalGrow(){const g=ALLM.map(m=>grow(m.k)).filter(x=>x!==null);return g.length?g.reduce((a,b)=>a+b,0)/g.length:null}
+const pct=x=>(x>=0?'+':'')+Math.round(x)+'%';
+function addVol(k,v){S.vol[k]=S.vol[k]||{};S.vol[k][S.day]=+((S.vol[k][S.day]||0)+v).toFixed(2)}
+function weekSum(k,off){let s=0;const v=S.vol[k]||{};for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i-off*7);s+=v[ds(d)]||0}return s}
+function addSet(id,amt){const q=S.quests.find(x=>x.id===id);if(!q||!(amt>0))return;q.got=+((q.got||0)+amt).toFixed(2);addVol(q.mk,amt);const m=MK(q.mk);log('Записано: '+m.n+' +'+amt+' '+m.u+' (итого '+q.got+')');
+  const v=q.got>=q.th?2:q.got>=q.te?1:0;if(v>(q.done||0))return doQuest(id,v);save();render()}
+let TM=null;
+function tmSec(m,v){return m.u==='сек'?v:v*60}
+function startTimer(id){const q=S.quests.find(x=>x.id===id);if(!q)return;const m=MK(q.mk);
+  if(TM&&TM.id===id){const el=(Date.now()-TM.start)/1000;TM=null;const a=m.u==='сек'?Math.floor(el):Math.floor(el/60);if(a>0)addSet(id,a);else{toast('Меньше минуты — не засчитано');render()}return}
+  const left=Math.max(1,(q.got>=q.te?q.th:q.te)-(q.got||0));TM={id,start:Date.now(),dur:tmSec(m,left)};toast('Таймер запущен: '+left+' '+m.u);render()}
+function tickQ(){if(!TM)return;const el=(Date.now()-TM.start)/1000,e=$('qt'+TM.id);const r=Math.max(0,Math.ceil(TM.dur-el));if(e)e.textContent='⏱ '+pad(Math.floor(r/60))+':'+pad(r%60);
+  if(el>=TM.dur){const id=TM.id,q=S.quests.find(x=>x.id===id),m=MK(q.mk);TM=null;snd(false);toast('Время вышло! Засчитано');addSet(id,m.u==='сек'?Math.round(el):Math.round(el/60))}}
+function proofModal(txt){if($('modal').classList.contains('on'))return;
+  modal(`<h2>Хардкор пройден</h2><p>${esc(txt)}</p><p class="lbl" style="font-size:15px">Охотник, докажи себе. Запиши, как это было, и прикрепи фото, если хочешь. За доказательство +10 золота.</p>
+  <textarea id="pn" maxlength="200" placeholder="Например: сделал 5 подходов по 20, последний был тяжёлый"></textarea>
+  <div class="f"><input type="file" id="pf" accept="image/*"></div>
+  <div class="f"><button class="pri" id="pfOk" data-t="${esc(txt)}">Сохранить доказательство</button><button data-close>Пропустить</button></div>`)}
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.6))};im.onerror=()=>cb('');im.src=r.result};r.onerror=()=>cb('');r.readAsDataURL(file)}
+function calModal(){const ms=M[S.path];if(!ms)return;
+  modal(`<h2>Проверка уровня</h2><p class="lbl" style="font-size:15px">Система подстроит квесты под тебя. Сделай каждый замер честно или впиши, сколько можешь сейчас. Отсюда будет считаться твой рост в процентах.</p>
+  ${ms.map(m=>`<div class="mc"><b>${m.n}</b><div class="lbl">${m.x}</div><div class="f"><input type="number" min="0" step="any" id="cal_${m.k}" value="${lastRec(m.k)??m.b}" style="flex:0 1 140px"><span class="lbl" style="align-self:center">${m.u}</span></div></div>`).join('')}
+  <label style="display:flex;gap:10px;align-items:center;margin:12px 0"><input type="checkbox" id="oath" style="min-height:24px;width:24px"> Клянусь отмечать только то, что сделал на самом деле</label>
+  <div class="f"><button class="pri" id="calOk">Принять</button></div>`)}
+function testRec(k,v){const m=MK(k);if(!(v>0))return;const prev=lastRec(k);S.rec[k]=S.rec[k]||[];S.rec[k].push({d:S.day,v});S.cnt[k]=0;
+  if(prev!==null&&v>prev){const p=(v-prev)/prev*100;gain(80,20);log('НОВЫЙ РЕКОРД: '+m.n+' '+v+' '+m.u+' ('+pct(p)+')');slash('РЕКОРД',false);toast(m.n+': новый рекорд '+pct(p))}
+  else{log('Замер: '+m.n+' '+v+' '+m.u);toast('Замер записан')}
+  const g=totalGrow();if(g!==null){if(g>=25)title('Рост +25%');if(g>=50)title('Рост +50%');if(g>=100)title('Удвоил себя')}
+  regenMetric();save();render()}
+function regenMetric(){S.quests.forEach(q=>{if(q.mk&&!q.done&&!q.got){const m=MK(q.mk),[te,th]=tg(m);Object.assign(q,{te,th,t:[m.n+': '+te+' '+m.u,m.n+': '+th+' '+m.u]})}})}
+function featDone(c){const F=FEATS.find(f=>f.c===c),i=S.feats[c]||0;if(!F||i>=6)return;S.feats[c]=i+1;S.featD[c+i]=S.day;gain(TXP[i],Math.round(TXP[i]/4));log('Испытание '+TIERS[i]+' пройдено: '+F.l[i]);slash(TIERS[i]+'-ранг',i>=4);title(c+': ранг '+TIERS[i]);save();render();setTimeout(()=>proofModal(F.l[i]),600)}
 function render(){
   if(!S.path){$('status').innerHTML='';return}
   const p=P[S.path],r=rankOf(S.lvl),n=need(S.lvl);
@@ -341,13 +431,19 @@ function render(){
   <div class="lbl" style="margin-top:14px">Опыт ${S.xp} / ${n}</div><div class="bar"><i style="width:${S.xp/n*100}%"></i></div>
   <div class="nums"><div><span class="lbl">Серия</span><b style="color:var(--gold)">${S.streak} дн.</b></div><div><span class="lbl">Множитель</span><b>×${mult().toFixed(2)}</b></div><div><span class="lbl">Золото</span><b style="color:var(--gold)">${S.gold}</b></div></div>
   ${STATS.map(([k,nm])=>`<div class="st"><span class="lbl" title="${nm}">${k}</span><div class="bar"><i style="width:${Math.min(100,S.st[k])}%"></i></div><b>${S.st[k]}</b><button data-pt="${k}" ${S.pts?'':'disabled'} aria-label="Добавить очко: ${nm}">+</button></div>`).join('')}
+  <div class="pts" style="color:var(--grn)">Рост с первого замера: ${totalGrow()===null?'сделай второй замер на странице «Прогресс»':pct(totalGrow())} · испытаний пройдено: ${Object.values(S.feats).reduce((a,b)=>a+b,0)+S.myFeats.filter(x=>x.d).length}</div>
   ${S.pts?`<div class="pts">Свободных очков: ${S.pts}</div>`:''}${S.shield?`<div class="pts">Щит серии: активен</div>`:''}`;
 
+  const mq=q=>{const m=MK(q.mk),g=q.got||0,run=TM&&TM.id===q.id,nx=g>=q.te?q.th:q.te,def=rnd(m,Math.max(m.u==='км'?.1:1,(nx-g)/(m.tm?1:3)));
+    return `<div class="q ${q.done?'done':''}" style="${q.done===2?'opacity:.7':''}"><div><div class="tg"><em>${esc(q.tag)}</em> · ${q.s} · цель ${q.te} · хардкор ${q.th} ${m.u}</div><div>${q.done?'✓ ':''}${m.n}: <b>${g}</b> / ${g>=q.te?q.th:q.te} ${m.u}${q.done===2?' — хардкор':q.done?' — можно дожать до хардкора':''}</div>
+    <div class="bar qbar"><i style="width:${Math.min(100,g/q.th*100)}%;${g>=q.te?'background:var(--gold)':''}"></i></div></div>
+    <div class="qx">${q.done===2?'':`${m.tm?`<span class="tmr" id="qt${q.id}">${run?'⏱':''}</span><button data-tm="${q.id}" class="${run?'h':''}">${run?'Стоп':'⏱ Таймер'}</button>`:''}<input type="number" min="0" step="any" id="qi${q.id}" value="${def}" aria-label="Сколько сделал"><button class="pri" data-add="${q.id}">+ ${m.u}</button>`}</div></div>`};
   const req=S.quests.filter(q=>!q.opt),dn=req.filter(q=>q.done).length;
   $('daily').innerHTML=`<div class="dh"><h2>Ежедневный квест</h2><span class="lbl">${dn} / ${req.length} · рекорд серии ${S.best}</span></div>
   <div class="bar"><i style="width:${dn/req.length*100}%"></i></div>
-  ${S.quests.map(q=>`<div class="q ${q.done?'done':''} ${q.pen?'pen':''}"><div><div class="tg"><em>${esc(q.tag)}</em> · ${q.s}${q.opt?' · необязательный, +30% опыта':''}</div><div>${q.done?'✓ '+esc(q.t[q.done-1]):esc(q.t[0])}</div></div>
-  <div class="v">${q.done?'':`<button data-q="${q.id}" data-v="1">Обычный</button><button class="h" data-q="${q.id}" data-v="2" title="${esc(q.t[1])}">Хардкор: ${esc(q.t[1])}</button>`}</div></div>`).join('')}
+  ${S.quests.map(q=>q.mk?mq(q):`<div class="q ${q.done?'done':''} ${q.pen?'pen':''}"><div><div class="tg"><em>${esc(q.tag)}</em> · ${q.s}${q.opt?' · необязательный, +30% опыта':''}</div><div>${q.done?'✓ '+esc(q.t[q.done-1]):esc(q.t[0])}</div>${q.done?'':`<div class="lbl">Хардкор: ${esc(q.t[1])}</div>`}</div>
+  <div class="v">${q.done?'':`<button data-q="${q.id}" data-v="1">Обычный</button><button class="h" data-q="${q.id}" data-v="2" >Хардкор</button>`}</div></div>`).join('')}
+  <p class="lbl">Цифры квестов взяты из твоих замеров и растут на 2% за каждый выполненный день, максимум +20% до следующего замера. Записывай подходы, а таймер сам засчитает время.</p>
   <p class="lbl">Не закроешь обязательные квесты до полуночи — серия сгорит и завтра откроется штрафная зона.</p>`;
 
   let ev;
@@ -377,17 +473,62 @@ function render(){
   const sh=S.shadows||[];
   $('army').innerHTML=sh.length?sh.map((s,i)=>`<li><span>Тень №${i+1}: ${esc(s.n)}</span><span class="lbl">${esc(s.d)}</span></li>`).join(''):'<li class="lbl">Пока пусто. Победи первого босса недели.</li>';
   $('armyNext').textContent=b.dead?'Следующая цель появится в понедельник.':'Следующая цель: «'+b.n+'». Осталось '+b.hp+' HP.';
+  const tgv=totalGrow(),ms=[...M[S.path],...ALLM.filter(m=>!M[S.path].includes(m)&&S.rec[m.k]&&S.rec[m.k].length)];
+  $('growth').innerHTML=`<h3>Рост Охотника</h3><div class="grow ${tgv!==null&&tgv<0?'dn':''}">${tgv===null?'0%':pct(tgv)}</div><p class="lbl">Средний рост всех замеров от первого до последнего. Делай замер раз в неделю, тогда квесты растут вместе с тобой.</p>
+  <div class="f"><button id="calAgain">Пройти замер всего пути</button></div>
+  ${ms.map(m=>{const a=S.rec[m.k]||[],g=grow(m.k),f=firstRec(m.k),l=lastRec(m.k),wk0=weekSum(m.k,0),wk1=weekSum(m.k,1),wks=[5,4,3,2,1,0].map(i=>weekSum(m.k,i)),mx=Math.max(1,...wks);
+   const pts=a.length>1?(()=>{const vs=a.map(x=>x.v),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1;return vs.map((v,i)=>(i/(vs.length-1)*100).toFixed(1)+','+(28-(v-lo)/r*24).toFixed(1)).join(' ')})():'';
+   return `<div class="mc"><div class="hd"><b>${m.n}</b><span class="pc ${g!==null&&g<0?'dn':'up'}">${g===null?'—':pct(g)}</span></div>
+   <div class="lbl">Начало: ${f??'нет замера'} → сейчас: ${l??'—'} ${m.u} · замеров: ${a.length}</div>
+   ${pts?`<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--grn)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`:''}
+   <div class="lbl" style="margin-top:6px">Объём по неделям: эта неделя ${+wk0.toFixed(1)} ${m.u}${wk1?` (${pct((wk0-wk1)/wk1*100)} к прошлой)`:''}</div>
+   <div class="wb">${wks.map(v=>`<div style="height:${v/mx*100}%" title="${+v.toFixed(1)}"></div>`).join('')}</div><div class="wl">${['-5','-4','-3','-2','-1','эта'].map(x=>`<span>${x}</span>`).join('')}</div>
+   <div class="lbl" style="margin-top:8px">${esc(m.x)}</div><div class="f"><input type="number" min="0" step="any" id="ti_${m.k}" placeholder="Новый замер, ${m.u}" style="flex:1 1 140px"><button data-test="${m.k}">Записать замер</button></div></div>`}).join('')}`;
+
+  $('feats').innerHTML=`<h3>Испытания</h3><p class="lbl">Реальные подвиги от E до S. Следующий ранг открывается после предыдущего. Отмечай только то, что сделал на самом деле.</p>
+  ${FEATS.map(F=>{const i=S.feats[F.c]||0;return `<div class="ft"><div class="hd" style="display:flex;justify-content:space-between;gap:8px"><b class="ox">${F.c}</b><span class="lbl">${i}/6</span></div>
+   <div class="tier">${TIERS.map((t,j)=>`<span class="${j<i?'ok':j===i?'nx':''}" title="${esc(F.l[j])}">${t}</span>`).join('')}</div>
+   ${i<6?`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><span class="lbl">Ранг ${TIERS[i]}:</span> ${esc(F.l[i])} <span class="lbl">· +${TXP[i]} опыта</span></span><button data-feat="${esc(F.c)}">Сделал</button></div>`:'<div style="color:var(--gold)">Все ранги пройдены. Легенда.</div>'}
+   ${i>0?`<div class="lbl" style="margin-top:6px">Последнее: ${esc(F.l[i-1])} · ${esc(S.featD[F.c+(i-1)]||'')}</div>`:''}</div>`}).join('')}
+  <h3 style="margin-top:14px">Свои испытания</h3>
+  <ul style="list-style:none;padding:0;margin:0">${S.myFeats.map((f,i)=>`<li style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--ln)"><span>${f.d?'✓ ':''}${esc(f.n)}${f.d?` <span class="lbl">· ${esc(f.d)}</span>`:''}</span><span style="display:flex;gap:6px">${f.d?'':`<button data-myf="${i}">Сделал</button>`}<button data-myfd="${i}" aria-label="Удалить">×</button></span></li>`).join('')||'<li class="lbl">Добавь свой рекорд, которым гордишься.</li>'}</ul>
+  <form class="f" id="ff"><input id="fn" maxlength="80" placeholder="Например: сжать эспандер 100 раз"><button>Добавить</button></form>`;
+
+  $('proofs').innerHTML=`<h3>Дневник доказательств</h3><p class="lbl">Твои хардкоры и испытания с заметками и фото. Хранятся только на этом устройстве.</p>
+  <div class="prf">${S.proofs.map(p=>`<div>${p.img?`<img src="${p.img}" alt="">`:''}<b style="font-size:13px">${esc(p.t)}</b><div class="lbl">${esc(p.d)}</div>${p.note?`<div>${esc(p.note)}</div>`:''}</div>`).join('')||'<span class="lbl">Пока пусто. Пройди хардкор, и Система спросит доказательство.</span>'}</div>`;
+
+  const gi=S.goals.findIndex(g=>g.s<g.t);
+  $('money').innerHTML=`<h3>Копилка в сомах</h3><p class="lbl">Настоящие деньги на настоящие цели. Игра не трогает твои деньги: здесь ты записываешь, сколько реально отложил.</p>
+  ${S.goals.map((g,i)=>`<div class="mc"><div class="hd"><b>${esc(g.n)}</b><span class="pc ${g.s>=g.t?'up':''}" style="color:${g.s>=g.t?'var(--grn)':'var(--gold)'}">${Math.floor(Math.min(100,g.s/g.t*100))}%</span></div>
+   <div class="lbl">${g.s.toLocaleString('ru')} / ${g.t.toLocaleString('ru')} сом</div><div class="bar"><i style="width:${Math.min(100,g.s/g.t*100)}%;background:var(--gold);box-shadow:0 0 10px var(--gold)"></i></div>
+   <div class="f"><input type="number" min="0" id="gm${i}" placeholder="Сумма, сом" style="flex:1 1 100px"><button data-dep="${i}">+ Отложил</button><button data-wd="${i}">− Потратил</button><button data-gdel="${i}" aria-label="Удалить">×</button></div></div>`).join('')||'<p class="lbl">Добавь первую цель: например, ноутбук, курс или подушка безопасности.</p>'}
+  <form class="f" id="fg"><input id="gn" maxlength="40" placeholder="Цель"><input id="gt" type="number" min="1" placeholder="Сумма, сом" style="flex:0 1 130px"><button>Добавить</button></form>
+  <div class="f" style="align-items:center"><span class="lbl">За каждый закрытый день откладываю</span><input id="dm" type="number" min="0" value="${S.dayMoney}" style="flex:0 1 100px"><span class="lbl">сом</span><button id="dmOk">Сохранить</button></div>
+  ${S.dailyDone&&S.moneyDay!==S.day&&gi>=0&&S.dayMoney>0?`<div class="f"><button class="gold" id="dayDep">Я отложил ${S.dayMoney} сом в «${esc(S.goals[gi].n)}»</button></div>`:S.moneyDay===S.day?'<p class="lbl" style="color:var(--grn)">Сегодня уже отложено ✓</p>':'<p class="lbl">Кнопка «Я отложил» появится после закрытой ежедневки.</p>'}`;
   const und=S.quests.filter(q=>!q.opt&&!q.done).length,nb=(id,v)=>{const e=$(id);e.hidden=!v;e.textContent=v||''};
-  nb('nb1',und);nb('nb2',S.em&&S.em.until>Date.now()?'!':(b.dead?'':b.hp+' HP'));nb('nb3',S.gold);
+  nb('nb1',und);nb('nb2',S.em&&S.em.until>Date.now()?'!':(b.dead?'':b.hp+' HP'));nb('nb3',S.gold);nb('nb4',tgv===null?'':pct(tgv));
   $('log').innerHTML=`<h3>Журнал системы</h3><ul>${S.log.slice(0,12).map(l=>`<li><b>${esc(l.slice(0,5))}</b> ${esc(l.slice(6))}</li>`).join('')}</ul>`;
 }
 function tick(){const el=$('tm');if(!el||!S.em)return;const s=Math.max(0,Math.floor((S.em.until-Date.now())/1000));el.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(!s)render()}
-setInterval(()=>{tick();if(S.path&&S.day!==today()){roll();render()}},1000);
+setInterval(()=>{tick();tickQ();if(S.path&&S.day!==today()){roll();render()}},1000);
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-title]');if(!t)return;
   if(t.dataset.close!==undefined)return close();
   if(t.dataset.q)return doQuest(+t.dataset.q,+t.dataset.v);
+  if(t.dataset.add){const id=+t.dataset.add;return addSet(id,+$('qi'+id).value)}
+  if(t.dataset.tm)return startTimer(+t.dataset.tm);
+  if(t.dataset.test){const k=t.dataset.test;return testRec(k,+$('ti_'+k).value)}
+  if(t.dataset.feat)return featDone(t.dataset.feat);
+  if(t.dataset.myf){const f=S.myFeats[+t.dataset.myf];f.d=S.day;gain(150,40);log('Своё испытание: '+f.n);slash('ИСПЫТАНИЕ',false);save();render();return setTimeout(()=>proofModal(f.n),600)}
+  if(t.dataset.myfd){S.myFeats.splice(+t.dataset.myfd,1);save();return render()}
+  if(t.dataset.dep||t.dataset.wd){const i=+(t.dataset.dep||t.dataset.wd),g=S.goals[i],v=+$('gm'+i).value;if(!(v>0))return toast('Впиши сумму');const was=g.s>=g.t;g.s=Math.max(0,g.s+(t.dataset.dep?v:-v));log((t.dataset.dep?'Отложено ':'Потрачено ')+v+' сом: '+g.n);if(!was&&g.s>=g.t){title('Цель: '+g.n);slash(g.n,true);log('Цель достигнута: '+g.n)}save();return render()}
+  if(t.dataset.gdel){S.goals.splice(+t.dataset.gdel,1);save();return render()}
+  if(t.id==='dmOk'){S.dayMoney=Math.max(0,+$('dm').value||0);save();toast('Сохранено');return render()}
+  if(t.id==='dayDep'){const gi=S.goals.findIndex(g=>g.s<g.t);if(gi<0)return;const g=S.goals[gi];g.s+=S.dayMoney;S.moneyDay=S.day;gain(20,5);log('Отложено '+S.dayMoney+' сом: '+g.n);if(g.s>=g.t){title('Цель: '+g.n);slash(g.n,true)}save();return render()}
+  if(t.id==='calAgain')return calModal();
+  if(t.id==='calOk'){if(!$('oath').checked)return toast('Сначала дай клятву Охотника');M[S.path].forEach(m=>{const v=+$('cal_'+m.k).value;if(v>0&&v!==lastRec(m.k)){S.rec[m.k]=S.rec[m.k]||[];S.rec[m.k].push({d:S.day,v});S.cnt[m.k]=0}});S.calib[S.path]=1;S.oath=1;log('Проверка уровня пройдена');regenMetric();close();save();return render()}
+  if(t.id==='pfOk'){const note=$('pn').value.trim(),f=$('pf').files[0],tx=t.dataset.t;const fin=img=>{if(note||img){S.proofs.unshift({d:S.day,t:tx,note,img});S.proofs=S.proofs.slice(0,24);S.gold+=10;log('Доказательство сохранено (+10 золота)')}close();save();render()};return f?shrink(f,fin):fin('')}
   if(t.dataset.pt&&S.pts){S.pts--;S.st[t.dataset.pt]++;save();return render()}
   if(t.dataset.pick){pick=t.dataset.pick;document.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('sel',b===t));return}
   if(t.dataset.spec){S.spec=t.dataset.spec;const k=P[S.path].sp.find(x=>x[0]===S.spec)[1];if(k==='shield')S.shield=1;log('Специализация: '+S.spec);title(S.spec);close();save();return render()}
@@ -398,7 +539,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.cdel){S.custom.splice(+t.dataset.cdel,1);save();return render()}
   if(t.dataset.hit){const k=+t.dataset.hit;if(!S.boss.hits[k]&&!S.boss.dead){S.boss.hits[k]=1;gain(60*mult(),15);hitBoss(15,bd().h[k]);slash(S.boss.n,S.boss.dead);save();render()}return}
   if(t.dataset.title){S.title=t.dataset.title;save();return render()}
-  if(t.id==='goPath'){if(!pick)return toast('Выбери путь');const first=!S.path;if(S.path!==pick){if(!first)S.spec=null;S.path=pick;if(first)S.st[P[pick].s]+=5;log('Выбран путь: '+P[pick].n);if(S.day===today())S.quests=gen().map(q=>{const o=S.quests.find(x=>x.t[0]===q.t[0]);return o?{...q,done:o.done}:q})}close();roll();save();return render()}
+  if(t.id==='goPath'){if(!pick)return toast('Выбери путь');const first=!S.path;if(S.path!==pick){if(!first)S.spec=null;S.path=pick;if(first)S.st[P[pick].s]+=5;log('Выбран путь: '+P[pick].n);if(S.day===today())S.quests=gen().map(q=>{const o=S.quests.find(x=>x.t[0]===q.t[0]);return o?{...q,done:o.done}:q})}close();roll();save();render();if(!S.calib[S.path])setTimeout(calModal,300);return}
   if(t.id==='chest')return openChest();
   if(t.id==='sig'&&!S.emUsed){spawnEm();save();return render()}
   if(t.id==='emOk')return emDone();
@@ -408,15 +549,17 @@ document.addEventListener('click',e=>{
   if(t.id==='rsOk'){S=fresh();save();close();render();return pathModal(true)}
 });
 document.addEventListener('submit',e=>{e.preventDefault();
+  if(e.target.id==='ff'){const n=$('fn').value.trim();if(n){S.myFeats.push({n});save();render()}}
+  if(e.target.id==='fg'){const n=$('gn').value.trim(),v=+$('gt').value;if(n&&v>0){S.goals.push({n,t:v,s:0});save();render()}}
   if(e.target.id==='fs'){const n=$('sn').value.trim(),c=+$('sc').value;if(n&&c>0){S.shop.push({n,c});save();render()}}
   if(e.target.id==='fc'){const n=$('cn').value.trim();if(n){S.custom.push({n,s:$('cs').value});log('Добавлен свой квест: '+n);save();render()}}
 });
 
 $('bSnd').textContent='Звук: '+(S.sound===false?'выкл':'вкл');
-const PAGES=['status','battle','shop','hall'];
+const PAGES=['status','battle','progress','shop','hall'];
 function go(){const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'status';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+p);document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));window.scrollTo(0,0)}
 addEventListener('hashchange',go);go();
-if(!S.path){pathModal(true)}else{roll();render()}
+if(!S.path){pathModal(true)}else{roll();if(!S.quests.some(q=>q.mk)){const pn=P[S.path].n,keep=S.quests.filter(q=>!(q.tag===pn&&!q.done)),need=3-keep.filter(q=>q.tag===pn).length,nm=gen().filter(q=>q.mk).slice(0,Math.max(0,need));S.quests=[...nm,...keep].map((q,i)=>({...q,id:i}));save()}render();if(!S.calib[S.path])setTimeout(calModal,300)}
 }
 </script>
 </body>
