@@ -50,17 +50,18 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 </style>
 <style>
 .nav{position:sticky;top:0;z-index:5;background:#060a14ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);margin-bottom:16px}
-.nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-block:8px}
+.nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding-block:8px}
 .nav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:10px;color:var(--mut);text-decoration:none;font:700 16px Oxanium,sans-serif;border:1px solid transparent;position:relative}
 .nav a.on{color:var(--acc);border-color:var(--ln);background:var(--pn2);box-shadow:0 0 18px -6px var(--acc)}
 .nav a i{font-style:normal;font:600 11px Inter;background:var(--red);color:#fff;border-radius:99px;padding:1px 6px}
 .nav a i.g{background:var(--gold);color:#1d1400}
 .shopg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px}
 @media(max-width:860px){.shopg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-top:1px solid var(--ln);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}.nav a{flex-direction:column;gap:0;font-size:12px}body{padding-bottom:80px}}
+@media(max-width:700px){.nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-top:1px solid var(--ln);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}.nav a{flex-direction:column;gap:0;font-size:11px}body{padding-bottom:80px}}
 </style>
 <nav class="nav" aria-label="Страницы"><div class="wrap">
 <a href="#status">Статус <i id="nb1" hidden></i></a>
+<a href="#train">Тренировка <i id="nb5" hidden></i></a>
 <a href="#battle">Битва <i id="nb2" hidden></i></a>
 <a href="#progress">Прогресс <i id="nb4" class="g" hidden></i></a>
 <a href="#shop">Магазин <i id="nb3" class="g" hidden></i></a>
@@ -149,10 +150,38 @@ header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .tmr{font:700 16px Oxanium,sans-serif;color:var(--gold)}
 textarea{font:16px Inter,sans-serif;width:100%;min-height:80px;padding:10px;border-radius:8px;border:1px solid var(--ln);background:#071024;color:var(--ink)}
 </style>
+<style>
+.ti{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--ln);border-radius:10px;margin:8px 0;background:#08122a}
+.ti.ok{opacity:.55;border-color:#1c5a43}.ti a{color:var(--acc)}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px;border:1px solid #3b2a66;border-radius:10px;margin:8px 0;background:#120d26}
+.ar b{font-family:Oxanium,sans-serif;color:var(--pur)}
+.ob{display:flex;gap:4px;align-items:flex-end;height:44px;margin-top:8px}.ob div{flex:1;background:var(--grn);border-radius:3px 3px 0 0;min-height:2px;opacity:.8}
+.nbg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:14px auto}
+.nbg div{aspect-ratio:1;border:1px solid var(--ln);border-radius:10px;background:#071024;display:grid;place-items:center;font:800 34px Oxanium,sans-serif;color:#04101f}
+.nbg div.on{background:var(--acc);box-shadow:0 0 24px var(--acc)}
+.sg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:380px;margin:14px auto;touch-action:manipulation;user-select:none}
+.sg div{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--ln);border-radius:8px;background:#071024;font:700 22px Oxanium,sans-serif;cursor:pointer}
+.sg div.ok{background:#0f3b2a;color:var(--grn)}.sg div.bad{background:#4a0f1d}
+.ra{height:220px;border-radius:14px;display:grid;place-items:center;text-align:center;font:800 26px Oxanium,sans-serif;background:#0f1c38;border:1px solid var(--ln);cursor:pointer;user-select:none;touch-action:manipulation;padding:10px}
+.ra.w{background:#3a0d18}.ra.g{background:#0f7a43;color:#fff}.ra.e{background:#4a3a0d}
+.mw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.mw span{padding:8px 12px;border:1px solid var(--ln);border-radius:8px;background:#071024;font-size:18px}
+.tx{padding:14px;border:1px solid var(--ln);border-radius:10px;background:#071024;font-size:18px;margin:10px 0;user-select:none}
+.br{display:grid;place-items:center;height:240px;position:relative}.br div{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#38cbff88,#1f8fff22);box-shadow:0 0 40px #38cbff66;transition:transform 4s ease-in-out}.br b{position:absolute;font:800 26px Oxanium,sans-serif}
+</style>
+<div class="page" id="p-train" hidden>
+<section class="pg">
+<div style="display:grid;gap:16px;align-content:start">
+<div class="win" id="train"></div>
+<div class="win" id="osn"></div>
+</div>
+<div class="win" id="arena" style="border-color:#3b2a66"></div>
+</section>
+</div>
 <div class="page" id="p-progress" hidden>
 <section class="pg">
 <div class="win" id="growth"></div>
 <div style="display:grid;gap:16px;align-content:start">
+<div class="win" id="brain" style="border-color:#3b2a66"></div>
 <div class="win" id="feats"></div>
 <div class="win" id="proofs"></div>
 </div>
@@ -296,10 +325,10 @@ const mult=()=>1+Math.min(S.streak,30)*0.03;
 function rng(seed){let h=1779033703;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 
 const fresh=()=>({path:null,lvl:1,xp:0,gold:0,st:Object.fromEntries(STATS.map(s=>[s[0],1])),pts:0,streak:0,best:0,day:'',quests:[],opened:false,dailyDone:false,em:null,emUsed:false,boss:null,spec:null,shield:0,titles:['Новичок'],title:'Новичок',penalty:false,kills:0,
-shadows:[],shopV:2,bought:{},shop:DEF_SHOP.map(x=>({...x})),custom:[],log:[],rec:{},vol:{},cnt:{},calib:{},feats:{},featD:{},myFeats:[],proofs:[],goals:[],dayMoney:100,moneyDay:''});
+shadows:[],shopV:2,bought:{},shop:DEF_SHOP.map(x=>({...x})),custom:[],log:[],rec:{},vol:{},cnt:{},calib:{},feats:{},featD:{},myFeats:[],proofs:[],goals:[],dayMoney:100,moneyDay:'',games:{},tr:null,osn:null,osnH:{}});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
 if(!S.shopV){S.shop=[...DEF_SHOP.map(x=>({...x})),...(S.shop||[]).filter(x=>!OLD_SHOP.includes(x.n))];S.shopV=2;S.bought={}}
-for(const k of ['rec','vol','cnt','calib','feats','featD'])S[k]=S[k]||{};for(const k of ['myFeats','proofs','goals'])S[k]=S[k]||[];if(S.dayMoney==null)S.dayMoney=100;
+for(const k of ['rec','vol','cnt','calib','feats','featD','games','osnH'])S[k]=S[k]||{};for(const k of ['myFeats','proofs','goals'])S[k]=S[k]||[];if(S.dayMoney==null)S.dayMoney=100;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const log=m=>{const d=new Date();S.log.unshift(pad(d.getHours())+':'+pad(d.getMinutes())+' '+m);S.log=S.log.slice(0,40)};
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -373,7 +402,7 @@ function slash(name,kill){snd(kill);const el=$('slash'),r=(-35+Math.random()*25)
   const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
   clearTimeout(st);st=setTimeout(()=>el.classList.remove('on'),kill?2000:name?1100:450)}
 function modal(h){$('mbox').innerHTML=h;$('modal').classList.add('on')}
-function close(){$('modal').classList.remove('on')}
+function close(){stopGame();$('modal').classList.remove('on')}
 let pick=null;
 function pathModal(first){
   pick=S.path;
@@ -387,6 +416,129 @@ function specModal(){
   modal(`<h2>Уровень 5: выбор специализации</h2><p class="lbl" style="font-size:15px">Система открыла развилку. Выбор навсегда для этого пути.</p>
   <div class="paths">${p.sp.map(s=>`<button data-spec="${esc(s[0])}"><b>${s[0]}</b><span>${SPEC_INFO[s[1]]}</span></button>`).join('')}</div>`);
 }
+
+const rnd2=n=>Math.floor(Math.random()*n);
+const GAMES={
+nback:{n:'Dual N-Back',d:'Рабочая память и концентрация',u:'ур.',s:'ИНТ'},
+math:{n:'Счёт в уме',d:'Скорость мышления',u:'прим/мин',s:'ИНТ'},
+seq:{n:'Закономерности',d:'Логика, как в тестах IQ',u:'из 10',s:'ИНТ'},
+mem:{n:'Дворец памяти',d:'Запоминание слов',u:'слов',s:'ИНТ'},
+schulte:{n:'Таблица Шульте',d:'Внимание и скорость взгляда',u:'сек',lo:1,s:'ВОЛ'},
+react:{n:'Реакция',d:'Скорость реакции, как у мечника',u:'мс',lo:1,s:'СИЛ'},
+type:{n:'Скорость печати',d:'Навык для онлайн-работы',u:'зн/мин',s:'БИЗ'}};
+const TOOLS={breath:'Дыхание квадратом',idea:'Генератор темы'};
+const TRAIN={
+sage:[{n:'Счёт в уме',m:5,g:'math'},{n:'Dual N-Back',m:10,g:'nback'},{n:'Закономерности',m:5,g:'seq'},{n:'Дворец памяти',m:5,g:'mem'},{n:'Метод Фейнмана: объясни вслух тему, которую учишь, как ребёнку',m:5},{n:'Бонус: шахматные задачи на lichess',m:10,url:'https://lichess.org/training',opt:1}],
+war:[{n:'Разминка: суставы и 2 минуты прыжков',m:5},{n:'Сила EMOM: каждую минуту 10 отжиманий и 15 приседаний, 10 минут',m:10},{n:'Хват: вис на турнике, 3 подхода до отказа',m:5},{n:'Кор: планка 3 раза по 40 сек и 20 скручиваний',m:5},{n:'Растяжка и спокойное дыхание',m:5},{n:'Правило прогрессии: каждую неделю +1 повтор в EMOM',m:0,opt:1}],
+sword:[{n:'Реакция',m:2,g:'react'},{n:'Суфури: 100 махов бокеном с правильным хватом',m:10},{n:'Работа ног: шаги вперёд и назад в стойке',m:5},{n:'Баланс на одной ноге с закрытыми глазами',m:3},{n:'Хват: вис на турнике или эспандер',m:5},{n:'Растяжка плеч и бёдер',m:5}],
+monk:[{n:'Таблица Шульте',m:3,g:'schulte'},{n:'Дыхание квадратом 4-4-4-4',m:3,g:'breath'},{n:'Медитация: внимание только на дыхании',m:10},{n:'Холодный душ или умывание',m:2},{n:'Дневник: 3 главных дела дня и что мешает',m:5},{n:'Первый час дня без телефона',m:7}],
+biz:[{n:'Скорость печати',m:3,g:'type'},{n:'Навык: курс по копирайтингу, продажам, рекламе или коду',m:15},{n:'Разбор одного успешного онлайн-проекта: на чём он зарабатывает',m:5},{n:'10 идей для онлайн-дохода или контента',m:5},{n:'Одно действие, которое приближает доход',m:2}],
+art:[{n:'Генератор темы и 10 идей по ней',m:5,g:'idea'},{n:'Скетч, текст или ролик по теме',m:10},{n:'Скорость печати',m:3,g:'type'},{n:'Разбор работы мастера: что делает её сильной',m:7},{n:'Показать или опубликовать результат',m:5}]};
+const OSN=[['Сон 7–9 часов','ВОЛ'],['30 минут движения: ходьба, бег или спорт','СИЛ'],['2 литра воды','ВОЛ'],['Без коротких видео до вечера','ВОЛ'],['Нормальная еда без фастфуда','СИЛ']];
+const WORDS='яблоко,корабль,гора,часы,книга,тигр,зонт,мост,ракета,гитара,лампа,ключ,облако,сапог,дракон,замок,река,бутылка,окно,кошка,молоток,звезда,поезд,шляпа,меч,компас,свеча,пирамида,дельфин,барабан,корона,щит,лестница,якорь,телефон,самолёт,кактус,вулкан,маяк,пингвин,диван,зеркало,ведро,колесо,перо,бабочка,арбуз,фонарь,шахматы,робот,слон,подушка,карта,мотоцикл,банан,стул,флаг,лук,волк,айсберг,кольцо,магнит,сова,пицца,трактор,скрипка,ножницы,глобус,торт,медведь'.split(',');
+const PHR=['Охотник растёт не от слов, а от того, что делает каждый день.','Сегодня я сделаю то, что вчера откладывал, и стану сильнее.','Каждый квест приближает меня к рангу S и к свободе.','Сначала дело, потом награда. Так работает Система.','Сильный человек выбирает трудное, когда никто не смотрит.','Мой доход растёт, когда растут мои навыки.','Дисциплина сильнее мотивации, потому что она работает и в плохие дни.','Тень сомнений исчезает, когда я начинаю действовать.'];
+const THEMES=['Город, где люди спят днём','Ролик за 30 секунд о дисциплине','Охотник ранга E, который не сдаётся','Онлайн-сервис для ленивых','Самый странный магазин в мире','Если бы у тебя была армия теней','Утро человека, который зарабатывает онлайн','История одной катаны','Мир без телефонов','Как объяснить деньги ребёнку'];
+
+let G={iv:[],to:[],kd:null};
+function stopGame(){G.iv.forEach(clearInterval);G.to.forEach(clearTimeout);if(G.kd)document.removeEventListener('keydown',G.kd);G={iv:[],to:[],kd:null}}
+function gBest(k){const a=(S.games[k]||[]).map(x=>x.v);if(!a.length)return null;return GAMES[k].lo?Math.min(...a):Math.max(...a)}
+function gGrow(k){const a=S.games[k]||[];if(a.length<2)return null;const f=a[0].v,b=gBest(k);if(!f)return null;return GAMES[k].lo?(f-b)/f*100:(b-f)/f*100}
+function trMark(g){const pr=TRAIN[S.path]||[],i=pr.findIndex(x=>x.g===g);if(i>=0)trDone(i,true)}
+function trState(){if(!S.tr||S.tr.d!==S.day)S.tr={d:S.day,done:[],bonus:0};return S.tr}
+function trDone(i,quiet){const tr=trState(),pr=TRAIN[S.path];if(!pr||tr.done.includes(i))return;tr.done.push(i);gain(15,3);log('Тренировка: '+pr[i].n);
+  if(!tr.bonus&&pr.every((x,j)=>x.opt||tr.done.includes(j))){tr.bonus=1;gain(100,20);S.st[P[S.path].s]+=2;hitBoss(5,'Тренировка дня');log('[СИСТЕМА] Тренировка дня завершена!');if(!quiet)slash('ТРЕНИРОВКА',false);toast('Тренировка дня завершена: +100 опыта')}
+  save();if(!quiet)render()}
+function gameEnd(k,v,extra){stopGame();const g=GAMES[k],a=S.games[k]=S.games[k]||[],pb=gBest(k);a.push({d:S.day,v});if(a.length>80)a.splice(1,1);
+  const rec=pb!==null&&(g.lo?v<pb:v>pb);gain(rec?60:30,rec?15:5);S.st[g.s]+=1;log(g.n+': '+v+' '+g.u+(rec?' — НОВЫЙ РЕКОРД':''));trMark(k);const gr=gGrow(k);
+  if(gr!==null){if(gr>=25)title(g.n+' +25%');if(gr>=50)title(g.n+' +50%')}
+  save();render();if(rec)slash('РЕКОРД',false);
+  modal(`<h2>${g.n}</h2><div class="big r1">${v} ${g.u}</div>${extra||''}<p style="text-align:center">${pb===null?'Первый результат — твоя точка отсчёта.':rec?'НОВЫЙ РЕКОРД! Было '+pb+' '+g.u:'Твой рекорд: '+pb+' '+g.u}</p>${gr!==null?`<p style="text-align:center;color:var(--grn);font:700 22px Oxanium,sans-serif">Рост с первого раза: ${pct(gr)}</p>`:''}<div class="f" style="justify-content:center"><button class="pri" data-game="${k}">Ещё раз</button><button data-close>Закрыть</button></div>`)}
+function playGame(k){stopGame();({nback:gNback,math:gMath,seq:gSeq,mem:gMem,schulte:gSchulte,react:gReact,type:gType,breath:gBreath,idea:gIdea})[k]()}
+
+function gNback(){const N=S.nbN||2,T=20+N,L='КЛМНРСТВХ',seq=[];
+  for(let i=0;i<T;i++){let p=rnd2(9),l=L[rnd2(L.length)];
+    if(i>=N){const o=seq[i-N];if(Math.random()<.3)p=o.p;else if(p===o.p)p=(p+1+rnd2(8))%9;if(Math.random()<.3)l=o.l;else if(l===o.l)l=L[(L.indexOf(l)+1)%L.length]}
+    seq.push({p,l})}
+  let i=-1,pp=0,pl=0,ok=0,tot=0;
+  modal(`<h2>Dual N-Back · N=${N}</h2><p class="lbl" style="font-size:15px">Жми «Место», если квадрат там же, где ${N} шага назад. Жми «Буква», если буква та же, что ${N} шага назад. На компьютере — клавиши A и L.</p><div class="nbg" id="nbg">${'<div></div>'.repeat(9)}</div><div class="lbl" id="nbs" style="text-align:center"></div><div class="f"><button class="pri" id="nbP" style="flex:1">Место (A)</button><button class="pri" id="nbL" style="flex:1">Буква (L)</button></div><div class="f"><button data-close>Выйти</button></div>`);
+  const cells=[...$('nbg').children],bp=$('nbP'),bl=$('nbL');
+  const press=c=>{if(i<N)return;if(c==='p'){pp=1;bp.style.opacity=.45}else{pl=1;bl.style.opacity=.45}};
+  bp.onclick=()=>press('p');bl.onclick=()=>press('l');
+  G.kd=e=>{const k=e.key.toLowerCase();if(k==='a'||k==='ф')press('p');if(k==='l'||k==='д')press('l')};document.addEventListener('keydown',G.kd);
+  const step=()=>{if(i>=N){const mp=seq[i].p===seq[i-N].p,ml=seq[i].l===seq[i-N].l;ok+=(mp===!!pp)+(ml===!!pl);tot+=2}
+    i++;pp=pl=0;bp.style.opacity=1;bl.style.opacity=1;
+    if(i>=T){const acc=Math.round(ok/tot*100);let nN=N;if(acc>=85)nN=N+1;else if(acc<55&&N>1)nN=N-1;S.nbN=nN;return gameEnd('nback',+(N+acc/100).toFixed(2),`<p style="text-align:center">Точность ${acc}% на N=${N}. ${nN>N?'Отлично! В следующий раз N='+nN+'.':nN<N?'В следующий раз N='+nN+', закрепим.':'Остаёмся на N='+N+'.'}</p>`)}
+    cells.forEach(c=>{c.className='';c.textContent=''});const s=seq[i];cells[s.p].className='on';cells[s.p].textContent=s.l;
+    G.to.push(setTimeout(()=>{cells[s.p].className='';cells[s.p].textContent=''},1700));$('nbs').textContent='Шаг '+(i+1)+' из '+T};
+  step();G.iv.push(setInterval(step,2500))}
+
+function gMath(){let c=0,w=0,cur;const lv=S.mathLv||1,end=Date.now()+120e3;
+  modal(`<h2>Счёт в уме</h2><p class="lbl" style="font-size:15px">2 минуты. Реши как можно больше примеров. Ответ — кнопка или Enter.</p><div class="big" id="mq"></div><form id="mf" class="f"><input id="ma" type="number" inputmode="numeric" autocomplete="off" style="flex:1"><button class="pri">Ответ</button></form><div class="f" style="justify-content:space-between;align-items:center"><span id="mt" class="tmr"></span><span id="mc" class="lbl">Верно: 0</span><button type="button" id="msk">Пропустить</button></div>`);
+  const mk=()=>{const r=Math.random();let a,b,q,ans;
+    if(lv>=2&&r<.4){a=11+rnd2(29);b=11+rnd2(19);q=a+' × '+b;ans=a*b}
+    else if(r<.7){a=12+rnd2(88);b=3+rnd2(7);q=a+' × '+b;ans=a*b}
+    else{a=100+rnd2(900);b=10+rnd2(90);const s=Math.random()<.5;q=a+(s?' + ':' − ')+b;ans=s?a+b:a-b}
+    cur=ans;$('mq').textContent=q;$('ma').value='';$('ma').focus()};
+  $('mf').onsubmit=e=>{e.preventDefault();e.stopPropagation();if($('ma').value==='')return;if(+$('ma').value===cur)c++;else w++;$('mc').textContent='Верно: '+c+' · ошибок: '+w;mk()};
+  $('msk').onclick=()=>{w++;mk()};mk();
+  G.iv.push(setInterval(()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('mt').textContent='⏱ '+r+' с';if(!r){if(c>=24)S.mathLv=2;gameEnd('math',+(c/2).toFixed(1),`<p style="text-align:center">Верно ${c}, ошибок ${w}.</p>`)}},250))}
+
+function mkSeq(lv){const R=rnd2,t=R(lv>=2?7:5);let a=[];const s=1+R(9);
+  if(t===0){const d=2+R(8);for(let i=0;i<6;i++)a.push(s+d*i)}
+  else if(t===1){const r=2+R(2);let x=1+R(4);for(let i=0;i<6;i++){a.push(x);x*=r}}
+  else if(t===2){const p=3+R(6),m=1+R(2);let x=10+R(20);for(let i=0;i<6;i++){a.push(x);x+=i%2?-m:p}}
+  else if(t===3){const o=R(4);for(let i=1;i<=6;i++)a.push((i+o)*(i+o))}
+  else if(t===4){const x=1+R(3);a=[x,x+1+R(3)];for(let i=2;i<6;i++)a.push(a[i-1]+a[i-2])}
+  else if(t===5){let x=s,d=1+R(3);const k=1+R(2);for(let i=0;i<6;i++){a.push(x);x+=d;d+=k}}
+  else{let x=1+R(4);const k=1+R(3);for(let i=0;i<6;i++){a.push(x);x=x*2+k}}
+  return a}
+function gSeq(){let n=0,c=0,cur;const lv=S.seqLv||1,t0=Date.now();
+  modal(`<h2>Закономерности</h2><p class="lbl" style="font-size:15px">Найди правило и впиши следующее число. 10 задач. Ошибся — разберись, какое было правило.</p><div class="big" id="sq" style="font-size:clamp(24px,6vw,38px)"></div><form id="sf" class="f"><input id="sa" type="number" inputmode="numeric" autocomplete="off" style="flex:1"><button class="pri">Ответ</button></form><div class="lbl" id="sr" style="min-height:24px"></div><div class="lbl" id="sc"></div>`);
+  const mk=()=>{cur=mkSeq(lv);$('sq').textContent=cur.slice(0,5).join(', ')+', ?';$('sa').value='';$('sa').focus();$('sc').textContent='Задача '+(n+1)+' из 10 · верно: '+c};
+  $('sf').onsubmit=e=>{e.preventDefault();e.stopPropagation();if($('sa').value==='')return;const ok=+$('sa').value===cur[5];if(ok)c++;$('sr').innerHTML=ok?'<span style="color:var(--grn)">Верно!</span>':'<span style="color:var(--red)">Неверно. Ответ: '+cur[5]+'. Ряд: '+cur.join(', ')+'</span>';n++;
+    if(n>=10){if(c>=8)S.seqLv=2;const sec=Math.round((Date.now()-t0)/1000);G.to.push(setTimeout(()=>gameEnd('seq',c,`<p style="text-align:center">Время: ${sec} сек.</p>`),900));return}mk()};
+  mk()}
+
+function gMem(){const L=S.memL||10,w=[...WORDS].sort(()=>Math.random()-.5).slice(0,L),sec=L*6;let end=Date.now()+sec*1000;
+  modal(`<h2>Дворец памяти · ${L} слов</h2><p class="lbl" style="font-size:15px">Представь свою квартиру. Мысленно расставь слова по комнатам яркими и смешными образами: тигр на диване, ракета в холодильнике.</p><div class="mw">${w.map(x=>`<span>${x}</span>`).join('')}</div><div class="f" style="justify-content:space-between;align-items:center"><span class="tmr" id="mmt"></span><button class="pri" id="mmGo">Запомнил</button></div>`);
+  const recall=()=>{stopGame();modal(`<h2>Вспоминай</h2><p class="lbl" style="font-size:15px">Пройди мысленно по комнатам и напиши все слова, которые вспомнишь, через пробел или с новой строки.</p><textarea id="mmA" style="min-height:140px"></textarea><div class="f"><button class="pri" id="mmOk">Проверить</button></div>`);$('mmA').focus();
+    $('mmOk').onclick=()=>{const norm=s=>s.toLowerCase().replace(/ё/g,'е').trim(),got=new Set($('mmA').value.split(/[\s,.;]+/).map(norm).filter(Boolean)),hit=w.filter(x=>got.has(norm(x)));
+      if(hit.length>=Math.ceil(L*.9))S.memL=Math.min(40,L+5);const miss=w.filter(x=>!hit.includes(x));
+      gameEnd('mem',hit.length,`<p style="text-align:center">Вспомнил ${hit.length} из ${L}.${miss.length?' Забыл: '+miss.join(', ')+'.':' Идеально!'}</p>${S.memL>L?'<p style="text-align:center;color:var(--grn)">В следующий раз '+S.memL+' слов.</p>':''}`)}};
+  $('mmGo').onclick=recall;
+  G.iv.push(setInterval(()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));const e=$('mmt');if(e)e.textContent='⏱ '+r+' с';if(!r)recall()},250))}
+
+function gSchulte(){const nums=[...Array(25)].map((_,i)=>i+1).sort(()=>Math.random()-.5);let nx=1,er=0,t0=0;
+  modal(`<h2>Таблица Шульте</h2><p class="lbl" style="font-size:15px">Смотри в центр таблицы и нажимай числа от 1 до 25 по порядку как можно быстрее.</p><div class="sg" id="sg">${nums.map(n=>`<div data-n="${n}">${n}</div>`).join('')}</div><div class="f" style="justify-content:space-between"><span class="tmr" id="sgt">Найди 1</span><button data-close>Выйти</button></div>`);
+  $('sg').onpointerdown=e=>{const d=e.target.closest('[data-n]');if(!d)return;const n=+d.dataset.n;if(!t0)t0=performance.now();
+    if(n===nx){d.classList.add('ok');nx++;$('sgt').textContent=nx>25?'':'Найди '+nx;if(nx>25){const v=+((performance.now()-t0)/1000).toFixed(1);gameEnd('schulte',v,`<p style="text-align:center">Ошибок: ${er}.</p>`)}}
+    else{er++;d.classList.add('bad');G.to.push(setTimeout(()=>d.classList.remove('bad'),250))}}}
+
+function gReact(){const res=[];let st=0,t0=0,to;
+  modal(`<h2>Реакция</h2><p class="lbl" style="font-size:15px">Когда поле станет зелёным, жми как можно быстрее. 5 попыток. Нажмёшь раньше — попытка заново.</p><div id="ra" class="ra">Нажми, чтобы начать</div><div class="lbl" id="rr" style="text-align:center;margin-top:8px"></div><div class="f"><button data-close>Выйти</button></div>`);
+  const a=$('ra'),arm=()=>{st=1;a.className='ra w';a.textContent='Жди зелёного…';to=setTimeout(()=>{st=2;t0=performance.now();a.className='ra g';a.textContent='ЖМИ!'},1200+Math.random()*2500);G.to.push(to)};
+  a.onpointerdown=()=>{if(st===0)return arm();if(st===1){clearTimeout(to);st=0;a.className='ra e';a.textContent='Рано! Нажми, чтобы повторить';return}
+    const ms=Math.round(performance.now()-t0);res.push(ms);$('rr').textContent='Попытки: '+res.join(', ')+' мс';
+    if(res.length>=5){const v=Math.round(res.reduce((x,y)=>x+y,0)/5);return gameEnd('react',v,`<p style="text-align:center">Лучшая попытка: ${Math.min(...res)} мс.</p>`)}
+    st=0;a.className='ra';a.textContent=ms+' мс — нажми для следующей'}}
+
+function gType(){const txt=[...PHR].sort(()=>Math.random()-.5).slice(0,2).join(' ');let t0=0;
+  modal(`<h2>Скорость печати</h2><p class="lbl" style="font-size:15px">Перепечатай текст как можно быстрее и без ошибок. Время пойдёт с первой буквы.</p><div class="tx" id="tx">${esc(txt)}</div><textarea id="ti" autocomplete="off" spellcheck="false"></textarea><div class="lbl" id="tst"></div>`);
+  const ta=$('ti');ta.focus();ta.onpaste=e=>{e.preventDefault();toast('Вставка запрещена — только честная печать')};ta.ondrop=e=>e.preventDefault();
+  ta.oninput=()=>{if(!t0)t0=performance.now();const v=ta.value;let ok=0;for(let i=0;i<v.length;i++)if(v[i]===txt[i])ok++;
+    $('tst').textContent=v.length+' / '+txt.length+' знаков';
+    if(v.length>=txt.length){const min=(performance.now()-t0)/60000,acc=Math.round(ok/txt.length*100),cpm=Math.round(ok/min);gameEnd('type',cpm,`<p style="text-align:center">Точность ${acc}%.${acc<90?' Меньше спеши — ошибки снижают результат.':''}</p>`)}}}
+
+function gBreath(){const ph=['Вдох','Задержка','Выдох','Задержка'];let k=0,end=Date.now()+180e3;
+  modal(`<h2>Дыхание квадратом</h2><p class="lbl" style="font-size:15px">4 секунды вдох, 4 задержка, 4 выдох, 4 задержка. 3 минуты. Это успокаивает и возвращает фокус.</p><div class="br"><div id="bc"></div><b id="bt">Вдох</b></div><div class="f" style="justify-content:space-between"><span class="tmr" id="bm"></span><button data-close>Выйти</button></div>`);
+  const sh=()=>{const p=k%4;$('bt').textContent=ph[p];$('bc').style.transform=p===0?'scale(1)':p===2?'scale(.45)':$('bc').style.transform;k++};
+  $('bc').style.transform='scale(.45)';G.to.push(setTimeout(sh,50));G.iv.push(setInterval(sh,4000));
+  G.iv.push(setInterval(()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));$('bm').textContent='⏱ '+pad(Math.floor(r/60))+':'+pad(r%60);if(!r){stopGame();gain(20,3);trMark('breath');save();render();modal(`<h2>Готово</h2><p style="text-align:center">3 минуты дыхания квадратом. Голова чище, фокус вернулся.</p><div class="f" style="justify-content:center"><button class="pri" data-close>Закрыть</button></div>`)}},250))}
+
+function gIdea(){const th=THEMES[rnd2(THEMES.length)];
+  modal(`<h2>Тема дня</h2><div class="big" style="font-size:clamp(22px,5vw,32px)">${esc(th)}</div><p class="lbl" style="font-size:15px">Напиши 10 идей по теме, каждую с новой строки. Плохие идеи тоже считаются: мозг разогревается количеством.</p><textarea id="ia" style="min-height:180px"></textarea><div class="f" style="justify-content:space-between;align-items:center"><span class="lbl" id="ic">0 / 10</span><span style="display:flex;gap:8px"><button id="iNew">Другая тема</button><button class="pri" id="iOk">Готово</button></span></div>`);
+  const cnt=()=>$('ia').value.split('\n').filter(x=>x.trim()).length;$('ia').oninput=()=>$('ic').textContent=cnt()+' / 10';
+  $('iNew').onclick=()=>gIdea();$('iOk').onclick=()=>{if(cnt()<10)return toast('Нужно 10 идей, сейчас '+cnt());gain(25,5);S.st['ТВР']+=1;log('10 идей на тему: '+th);trMark('idea');save();render();close()}}
 
 function lastRec(k){const a=S.rec[k];return a&&a.length?a[a.length-1].v:null}
 function firstRec(k){const a=S.rec[k];return a&&a.length?a[0].v:null}
@@ -505,8 +657,22 @@ function render(){
   <form class="f" id="fg"><input id="gn" maxlength="40" placeholder="Цель"><input id="gt" type="number" min="1" placeholder="Сумма, сом" style="flex:0 1 130px"><button>Добавить</button></form>
   <div class="f" style="align-items:center"><span class="lbl">За каждый закрытый день откладываю</span><input id="dm" type="number" min="0" value="${S.dayMoney}" style="flex:0 1 100px"><span class="lbl">сом</span><button id="dmOk">Сохранить</button></div>
   ${S.dailyDone&&S.moneyDay!==S.day&&gi>=0&&S.dayMoney>0?`<div class="f"><button class="gold" id="dayDep">Я отложил ${S.dayMoney} сом в «${esc(S.goals[gi].n)}»</button></div>`:S.moneyDay===S.day?'<p class="lbl" style="color:var(--grn)">Сегодня уже отложено ✓</p>':'<p class="lbl">Кнопка «Я отложил» появится после закрытой ежедневки.</p>'}`;
+  const tr=trState(),pr=TRAIN[S.path]||[],req2=pr.filter(x=>!x.opt),dm=pr.reduce((a,x,i)=>a+(tr.done.includes(i)&&!x.opt?x.m:0),0),tm2=req2.reduce((a,x)=>a+x.m,0);
+  $('train').innerHTML=`<div class="dh"><h2>Тренировка дня · ${P[S.path].n}</h2><span class="lbl">${dm} / ${tm2} мин</span></div><div class="bar"><i style="width:${tm2?dm/tm2*100:0}%"></i></div>
+  ${pr.map((x,i)=>{const ok=tr.done.includes(i);return `<div class="ti ${ok?'ok':''}"><div><div class="tg lbl">${x.m?x.m+' мин':'правило'}${x.opt?' · бонус':''}${x.g?' · мини-игра':''}</div><div>${ok?'✓ ':''}${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${esc(x.n)}</a>`:esc(x.n)}</div></div>
+   <div>${ok?'':x.g?`<button class="pri" data-game="${x.g}">Играть</button>`:`<button data-tri="${i}">Сделал</button>`}</div></div>`}).join('')}
+  <p class="lbl">${tr.bonus?'<span style="color:var(--grn)">Тренировка дня завершена ✓ +100 опыта</span>':'Закрой все пункты: +100 опыта, +20 золота, +2 '+P[S.path].s+' и удар по боссу.'}</p>`;
+  const os=(S.osn&&S.osn.d===S.day)?S.osn:{d:S.day,done:[]},last7=[6,5,4,3,2,1,0].map(i=>{const d=new Date();d.setDate(d.getDate()-i);return S.osnH[ds(d)]||0});
+  $('osn').innerHTML=`<div class="dh"><h2>Основа</h2><span class="lbl">${os.done.length} / 5</span></div><p class="lbl">Сон, движение, вода и меньше коротких видео влияют на ум и силу сильнее любых упражнений.</p>
+  ${OSN.map((o,i)=>{const ok=os.done.includes(i);return `<div class="ti ${ok?'ok':''}"><div>${ok?'✓ ':''}${o[0]} <span class="lbl">· ${o[1]}</span></div><div>${ok?'':`<button data-osn="${i}">Сделал</button>`}</div></div>`}).join('')}
+  <div class="lbl" style="margin-top:8px">Последние 7 дней</div><div class="ob">${last7.map(v=>`<div style="height:${v/5*100}%" title="${v}/5"></div>`).join('')}</div>`;
+  $('arena').innerHTML=`<h2 style="color:var(--pur);font-size:26px">Арена ума и реакции</h2><p class="lbl">Честно: IQ одними играми почти не растёт, человек становится лучше в той игре, которую тренирует. Но память, концентрация, реакция и скорость мышления растут, и это видно в цифрах.</p>
+  ${Object.entries(GAMES).map(([k,g])=>{const b=gBest(k),gr=gGrow(k);return `<div class="ar"><div><b>${g.n}</b> <span class="lbl">· ${g.s}</span><div class="lbl">${g.d}</div><div class="lbl">Рекорд: ${b===null?'—':b+' '+g.u}${gr!==null?` · <span class="${gr>=0?'up':'dn'}">${pct(gr)}</span>`:''} · игр: ${(S.games[k]||[]).length}</div></div><button class="pri" data-game="${k}">Играть</button></div>`}).join('')}
+  ${Object.entries(TOOLS).map(([k,n])=>`<div class="ar"><div><b>${n}</b><div class="lbl">${k==='breath'?'Успокоение и фокус за 3 минуты':'Случайная тема и 10 идей для творца'}</div></div><button data-game="${k}">Открыть</button></div>`).join('')}`;
+  const gk=Object.keys(GAMES).filter(k=>(S.games[k]||[]).length);
+  $('brain').innerHTML=`<h3 style="color:var(--pur)">Мозг и реакция</h3>${gk.length?gk.map(k=>{const g=GAMES[k],a=S.games[k],gr=gGrow(k);return `<div class="mc"><div class="hd"><b>${g.n}</b><span class="pc ${gr!==null&&gr<0?'dn':'up'}">${gr===null?'—':pct(gr)}</span></div><div class="lbl">Первый: ${a[0].v} → рекорд: ${gBest(k)} ${g.u} · игр: ${a.length}</div></div>`}).join(''):'<p class="lbl">Сыграй в мини-игры на странице «Тренировка», и здесь появится рост в процентах.</p>'}`;
   const und=S.quests.filter(q=>!q.opt&&!q.done).length,nb=(id,v)=>{const e=$(id);e.hidden=!v;e.textContent=v||''};
-  nb('nb1',und);nb('nb2',S.em&&S.em.until>Date.now()?'!':(b.dead?'':b.hp+' HP'));nb('nb3',S.gold);nb('nb4',tgv===null?'':pct(tgv));
+  nb('nb1',und);nb('nb2',S.em&&S.em.until>Date.now()?'!':(b.dead?'':b.hp+' HP'));nb('nb3',S.gold);nb('nb4',tgv===null?'':pct(tgv));nb('nb5',tr.bonus?'':req2.filter(x=>!tr.done.includes(pr.indexOf(x))).length);
   $('log').innerHTML=`<h3>Журнал системы</h3><ul>${S.log.slice(0,12).map(l=>`<li><b>${esc(l.slice(0,5))}</b> ${esc(l.slice(6))}</li>`).join('')}</ul>`;
 }
 function tick(){const el=$('tm');if(!el||!S.em)return;const s=Math.max(0,Math.floor((S.em.until-Date.now())/1000));el.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(!s)render()}
@@ -516,6 +682,9 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-title]');if(!t)return;
   if(t.dataset.close!==undefined)return close();
   if(t.dataset.q)return doQuest(+t.dataset.q,+t.dataset.v);
+  if(t.dataset.game)return playGame(t.dataset.game);
+  if(t.dataset.tri)return trDone(+t.dataset.tri);
+  if(t.dataset.osn){const i=+t.dataset.osn;if(!S.osn||S.osn.d!==S.day)S.osn={d:S.day,done:[]};if(S.osn.done.includes(i))return;S.osn.done.push(i);S.osnH[S.day]=S.osn.done.length;S.st[OSN[i][1]]+=1;gain(10,2);log('Основа: '+OSN[i][0]);if(S.osn.done.length===5){gain(50,10);log('[СИСТЕМА] Основа дня выполнена полностью');toast('Основа дня: +50 опыта')}save();return render()}
   if(t.dataset.add){const id=+t.dataset.add;return addSet(id,+$('qi'+id).value)}
   if(t.dataset.tm)return startTimer(+t.dataset.tm);
   if(t.dataset.test){const k=t.dataset.test;return testRec(k,+$('ti_'+k).value)}
@@ -556,7 +725,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
 });
 
 $('bSnd').textContent='Звук: '+(S.sound===false?'выкл':'вкл');
-const PAGES=['status','battle','progress','shop','hall'];
+const PAGES=['status','train','battle','progress','shop','hall'];
 function go(){const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'status';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+p);document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));window.scrollTo(0,0)}
 addEventListener('hashchange',go);go();
 if(!S.path){pathModal(true)}else{roll();if(!S.quests.some(q=>q.mk)){const pn=P[S.path].n,keep=S.quests.filter(q=>!(q.tag===pn&&!q.done)),need=3-keep.filter(q=>q.tag===pn).length,nm=gen().filter(q=>q.mk).slice(0,Math.max(0,need));S.quests=[...nm,...keep].map((q,i)=>({...q,id:i}));save()}render();if(!S.calib[S.path])setTimeout(calModal,300)}
