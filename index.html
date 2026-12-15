@@ -30,7 +30,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:end;gap:12px
 header h1{font-size:clamp(34px,6vw,52px);font-weight:800;color:var(--acc);text-shadow:0 0 24px #38cbff88}
 header p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 </style>
-<header><div class="wrap"><div><h1>СИСТЕМА</h1><p>Реальные квесты — настоящая прокачка. Выполняй задания в жизни, отмечай здесь и расти от ранга E до S.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="bSnd">Звук: вкл</button><button id="bPath">Сменить путь</button><button id="bReset">Сброс</button></div></div></header>
+<header><div class="wrap"><div><h1>СИСТЕМА</h1><p>Реальные квесты — настоящая прокачка. Выполняй задания в жизни, отмечай здесь и расти от ранга E до S.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="bLb" class="gold">🏆 Рейтинг</button><button id="bSnd">Звук: вкл</button><button id="bPath">Сменить путь</button><button id="bReset">Сброс</button></div></div></header>
 
 <style>
 .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
@@ -253,6 +253,26 @@ textarea{font:16px Inter,sans-serif;width:100%;min-height:80px;padding:10px;bord
 .shake{animation:sk .3s}
 @keyframes sk{25%{transform:translate(6px,-3px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
 </style>
+<style>
+button,.nav a{position:relative;overflow:hidden;transition:transform .08s,box-shadow .2s,border-color .2s}
+button:active:not(:disabled){transform:scale(.96);box-shadow:0 0 18px #38cbff99}
+.rp{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,#9be9ffcc,#38cbff44 45%,transparent 70%);transform:scale(0);animation:rp .55s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(5);opacity:0}}
+.page{position:relative}
+.page.enter{animation:sysin .45s ease-out}
+.page.enter::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--acc),transparent);box-shadow:0 0 24px var(--acc);animation:scan .55s ease-out forwards;z-index:2;pointer-events:none}
+@keyframes sysin{from{opacity:0;transform:translateY(12px);filter:brightness(1.8) blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes scan{from{top:0;opacity:1}to{top:100%;opacity:0}}
+#modal.on .win{animation:sysin .35s ease-out}
+.lbt{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.lbt th{text-align:left;font-size:12px;color:var(--mut);font-weight:500;padding:6px 4px;border-bottom:1px solid var(--ln)}
+.lbt td{padding:9px 4px;border-bottom:1px solid #13284a}
+.lbt tr.me td{background:#123a5c;color:#fff}
+.lbt .rk{font:800 18px Oxanium,sans-serif;color:var(--acc)}
+.lbt .pl{font:800 18px Oxanium,sans-serif;color:var(--mut);width:2.2em}
+.lbt tbody tr:nth-child(1) .pl{color:var(--gold)}.lbt tbody tr:nth-child(2) .pl{color:#d6dde8}.lbt tbody tr:nth-child(3) .pl{color:#d0884b}
+.lbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.lbs button{min-height:38px;font-size:13px}.lbs button.on{border-color:var(--gold);color:var(--gold)}
+</style>
 <div id="slash"></div>
 <div id="modal"><div class="win" id="mbox"></div></div>
 <div id="toast"></div>
@@ -331,7 +351,7 @@ if(!S.shopV){S.shop=[...DEF_SHOP.map(x=>({...x})),...(S.shop||[]).filter(x=>!OLD
 for(const k of ['rec','vol','cnt','calib','feats','featD','games','osnH'])S[k]=S[k]||{};for(const k of ['myFeats','proofs','goals'])S[k]=S[k]||[];if(S.dayMoney==null)S.dayMoney=100;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const log=m=>{const d=new Date();S.log.unshift(pad(d.getHours())+':'+pad(d.getMinutes())+' '+m);S.log=S.log.slice(0,40)};
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+let tt;function toast(m){try{sfx('ping')}catch(e){}const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 function title(t){if(!S.titles.includes(t)){S.titles.push(t);log('Получен титул «'+t+'»');toast('Новый титул: '+t)}}
 
 function gen(){
@@ -364,7 +384,7 @@ function roll(){
 function spawnEm(auto){const e=EMQ[Math.floor(Math.random()*EMQ.length)];S.em={t:e[0],s:e[1],until:Date.now()+3600e3};S.emUsed=true;log('[СИСТЕМА] Срочный квест: '+e[0]);if(!auto)toast('⚠ Срочный квест!')}
 function gain(xp,gold){
   const pr=rankOf(S.lvl);S.xp+=Math.round(xp);S.gold+=Math.round(gold);
-  while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts+=3;log('Уровень повышен до '+S.lvl+' (+3 очка)');toast('LEVEL UP → '+S.lvl)}
+  while(S.xp>=need(S.lvl)){S.xp-=need(S.lvl);S.lvl++;S.pts+=3;setTimeout(()=>sfx('lvl'),150);log('Уровень повышен до '+S.lvl+' (+3 очка)');toast('LEVEL UP → '+S.lvl)}
   const nr=rankOf(S.lvl);if(nr!==pr){log('Новый ранг: '+nr);title('Охотник ранга '+nr)}
   if(S.lvl>=5&&!S.spec)setTimeout(specModal,700);
 }
@@ -401,6 +421,38 @@ function slash(name,kill){snd(kill);const el=$('slash'),r=(-35+Math.random()*25)
   el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
   const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
   clearTimeout(st);st=setTimeout(()=>el.classList.remove('on'),kill?2000:name?1100:450)}
+function sfx(type){if(S.sound===false)return;try{const A=window.AudioContext||window.webkitAudioContext;ac=ac||new A();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;
+  const tone=(f1,f2,st,dur,vol,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f1,t+st);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+st+dur*.6);g.gain.setValueAtTime(.0001,t+st);g.gain.exponentialRampToValueAtTime(vol,t+st+.008);g.gain.exponentialRampToValueAtTime(.0001,t+st+dur);o.connect(g).connect(ac.destination);o.start(t+st);o.stop(t+st+dur+.02)};
+  if(type==='click'){tone(1500,2300,0,.07,.07,'triangle');tone(3400,0,.012,.05,.025)}
+  else if(type==='tab'){const len=Math.floor(ac.sampleRate*.22),bf=ac.createBuffer(1,len,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len);
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=bf;f.type='bandpass';f.Q.value=3;f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(3200,t+.2);g.gain.value=.18;s.connect(f).connect(g).connect(ac.destination);s.start(t);
+    tone(110,0,0,.35,.06);tone(880,0,.09,.45,.09);tone(1318,0,.17,.6,.08);tone(2637,0,.17,.25,.02)}
+  else if(type==='ping'){tone(1760,0,0,.35,.06);tone(2637,0,.05,.4,.035)}
+  else if(type==='lvl'){[523,659,784,1047,1568].forEach((f,i)=>tone(f,0,i*.09,.5,.11,'triangle'));tone(130,0,0,.8,.08)}
+  else if(type==='err'){tone(220,160,0,.18,.08,'square')}}catch(e){}}
+function ripple(b,e){const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rp';s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';b.appendChild(s);setTimeout(()=>s.remove(),600)}
+const API='https://sistema-bot.abu0abdukl.workers.dev';let LB=null,LBS='score',MYH='';
+function totalXp(){let x=S.xp;for(let l=1;l<S.lvl;l++)x+=need(l);return x}
+function newId(){const a=new Uint8Array(12);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function hashId(id){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));return [...new Uint8Array(d)].slice(0,6).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function lbSync(force,remove){if(!S.lb||(!S.lb.on&&!remove)||!S.path)return;const now=Date.now();if(!force&&now-(S.lb.last||0)<300e3)return;S.lb.last=now;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  try{await fetch(API+'/api/score',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:S.lb.id,name:S.lb.name,lvl:S.lvl,score:totalXp(),rank:rankOf(S.lvl),path:S.path,streak:S.streak,best:S.best,kills:S.kills,growth:Math.round(totalGrow()||0),remove:remove?1:0})})}catch(e){}}
+function lbSetup(){modal(`<h2>🏆 Рейтинг Охотников</h2><p class="lbl" style="font-size:15px">Соревнуйся с друзьями. Очки — это весь опыт, который ты заработал в Системе. В рейтинге видны только имя, ранг, уровень, серия, рост и боссы.</p>
+  <div class="f"><input id="lbN" maxlength="20" placeholder="Имя Охотника" value="${esc(S.lb&&S.lb.name||'')}" style="flex:1"></div>
+  <div class="f"><button class="gold" id="lbJoin">Войти в рейтинг</button><button data-close>Отмена</button></div>`)}
+async function lbOpen(){if(!S.lb||!S.lb.on)return lbSetup();
+  modal(`<h2>🏆 Рейтинг Охотников</h2><p class="lbl" id="lbI">Загружаю…</p><div id="lbT"></div>`);
+  await lbSync(true);try{MYH=await hashId(S.lb.id)}catch(e){MYH=''}
+  try{const r=await fetch(API+'/api/top');if(!r.ok)throw 0;LB=await r.json();lbRender()}
+  catch(e){const i=$('lbI');if(i)i.innerHTML='Не удалось загрузить рейтинг. Он работает на твоём сайте на GitHub после того, как обновишь код бота в Cloudflare.<div class="f"><button data-close>Закрыть</button></div>'}}
+function lbRender(){const i=$('lbI'),T=$('lbT');if(!i||!T||!LB)return;const key={score:'score',streak:'best',growth:'growth',kills:'kills'}[LBS];
+  const ps=[...LB.players].sort((a,b)=>b[key]-a[key]||b.score-a.score),me=ps.findIndex(p=>p.h===MYH);
+  i.textContent='Охотников в рейтинге: '+LB.total+(me>=0?' · твоё место: '+(me+1):'');
+  T.innerHTML=`<div class="lbs">${[['score','Очки'],['streak','Лучшая серия'],['growth','Рост %'],['kills','Боссы']].map(([k,n])=>`<button data-lbs="${k}" class="${k===LBS?'on':''}">${n}</button>`).join('')}</div>
+  <div class="scroll"><table class="lbt"><thead><tr><th>#</th><th>Охотник</th><th>Ранг</th><th>Ур.</th><th>${{score:'Очки',streak:'Серия',growth:'Рост',kills:'Боссы'}[LBS]}</th></tr></thead><tbody>
+  ${ps.map((p,j)=>`<tr class="${p.h===MYH?'me':''}"><td class="pl">${j+1}</td><td>${esc(p.name)}<div class="lbl">${esc((P[p.path]||{}).n||'')}${p.streak?' · серия '+p.streak:''}</div></td><td class="rk">${esc(p.rank)}</td><td>${p.lvl}</td><td><b>${LBS==='growth'?pct(p.growth):LBS==='streak'?p.best+' дн.':LBS==='kills'?p.kills:p.score.toLocaleString('ru')}</b></td></tr>`).join('')||'<tr><td colspan="5" class="lbl">Пока пусто. Ты первый!</td></tr>'}
+  </tbody></table></div>
+  <div class="f"><button id="lbRen">Изменить имя</button><button id="lbHide">Скрыть меня</button><button class="pri" data-close>Закрыть</button></div>`}
 function modal(h){$('mbox').innerHTML=h;$('modal').classList.add('on')}
 function close(){stopGame();$('modal').classList.remove('on')}
 let pick=null;
@@ -673,6 +725,7 @@ function render(){
   $('brain').innerHTML=`<h3 style="color:var(--pur)">Мозг и реакция</h3>${gk.length?gk.map(k=>{const g=GAMES[k],a=S.games[k],gr=gGrow(k);return `<div class="mc"><div class="hd"><b>${g.n}</b><span class="pc ${gr!==null&&gr<0?'dn':'up'}">${gr===null?'—':pct(gr)}</span></div><div class="lbl">Первый: ${a[0].v} → рекорд: ${gBest(k)} ${g.u} · игр: ${a.length}</div></div>`}).join(''):'<p class="lbl">Сыграй в мини-игры на странице «Тренировка», и здесь появится рост в процентах.</p>'}`;
   const und=S.quests.filter(q=>!q.opt&&!q.done).length,nb=(id,v)=>{const e=$(id);e.hidden=!v;e.textContent=v||''};
   nb('nb1',und);nb('nb2',S.em&&S.em.until>Date.now()?'!':(b.dead?'':b.hp+' HP'));nb('nb3',S.gold);nb('nb4',tgv===null?'':pct(tgv));nb('nb5',tr.bonus?'':req2.filter(x=>!tr.done.includes(pr.indexOf(x))).length);
+  lbSync(false);
   $('log').innerHTML=`<h3>Журнал системы</h3><ul>${S.log.slice(0,12).map(l=>`<li><b>${esc(l.slice(0,5))}</b> ${esc(l.slice(6))}</li>`).join('')}</ul>`;
 }
 function tick(){const el=$('tm');if(!el||!S.em)return;const s=Math.max(0,Math.floor((S.em.until-Date.now())/1000));el.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(!s)render()}
@@ -682,6 +735,11 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-title]');if(!t)return;
   if(t.dataset.close!==undefined)return close();
   if(t.dataset.q)return doQuest(+t.dataset.q,+t.dataset.v);
+  if(t.id==='bLb')return lbOpen();
+  if(t.id==='lbJoin'){const n=$('lbN').value.trim().replace(/[<>&"'`]/g,'').slice(0,20);if(!n){sfx('err');return toast('Впиши имя')}S.lb={id:(S.lb&&S.lb.id)||newId(),name:n,on:1,last:0};save();return lbOpen()}
+  if(t.dataset.lbs){LBS=t.dataset.lbs;return lbRender()}
+  if(t.id==='lbRen')return lbSetup();
+  if(t.id==='lbHide'){lbSync(true,true);S.lb.on=0;save();toast('Ты скрыт из рейтинга');return close()}
   if(t.dataset.game)return playGame(t.dataset.game);
   if(t.dataset.tri)return trDone(+t.dataset.tri);
   if(t.dataset.osn){const i=+t.dataset.osn;if(!S.osn||S.osn.d!==S.day)S.osn={d:S.day,done:[]};if(S.osn.done.includes(i))return;S.osn.done.push(i);S.osnH[S.day]=S.osn.done.length;S.st[OSN[i][1]]+=1;gain(10,2);log('Основа: '+OSN[i][0]);if(S.osn.done.length===5){gain(50,10);log('[СИСТЕМА] Основа дня выполнена полностью');toast('Основа дня: +50 опыта')}save();return render()}
@@ -726,8 +784,9 @@ document.addEventListener('submit',e=>{e.preventDefault();
 
 $('bSnd').textContent='Звук: '+(S.sound===false?'выкл':'вкл');
 const PAGES=['status','train','battle','progress','shop','hall'];
-function go(){const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'status';document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='p-'+p);document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));window.scrollTo(0,0)}
-addEventListener('hashchange',go);go();
+let goN=0;function go(){const p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'status';document.querySelectorAll('.page').forEach(x=>{x.hidden=x.id!=='p-'+p;x.classList.remove('enter')});const pe=$('p-'+p);void pe.offsetWidth;pe.classList.add('enter');document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));window.scrollTo(0,0);if(goN++)sfx('tab')}
+addEventListener('hashchange',go);
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.nav a');if(!b||b.disabled)return;ripple(b,e);if(!b.closest('.nav'))sfx(b.closest('#ra,#sg')?'':'click')},true);go();
 if(!S.path){pathModal(true)}else{roll();if(!S.quests.some(q=>q.mk)){const pn=P[S.path].n,keep=S.quests.filter(q=>!(q.tag===pn&&!q.done)),need=3-keep.filter(q=>q.tag===pn).length,nm=gen().filter(q=>q.mk).slice(0,Math.max(0,need));S.quests=[...nm,...keep].map((q,i)=>({...q,id:i}));save()}render();if(!S.calib[S.path])setTimeout(calModal,300)}
 }
 </script>
